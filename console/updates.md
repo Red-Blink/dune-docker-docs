@@ -6,7 +6,7 @@ The Updates page separates the game server from Dune Docker Console updates.
 
 Checks and installs Funcom's current dedicated-server content through SteamCMD. Automatic game-update checks can be enabled on a rolling interval. Read-only checks use short, bounded retries and cache a successful result, while an actual installation keeps the longer download retry policy.
 
-Automatic update policies can separately opt into installing a newer Console release after the game update and managing the Regis Tank disable/restore sequence. Neither follows merely from enabling version checks. Review [Automatic Restarts and Updates](../how-to/automation.md) before enabling them.
+Automatic updates can optionally install a newer Console release after the game update. Tank handling depends on the installed Console version. See [Automatic Restarts and Updates](../how-to/automation.md) and [Regis Tanks](../how-to/regis-tanks.md).
 
 After new game files are installed, Dune Docker runs Funcom's database migration before starting the Battlegroup. Project-owned addon schemas and triggers are detached safely for the migration and restored afterward. Do not interrupt this step or close the SSH session when updating from the command line.
 

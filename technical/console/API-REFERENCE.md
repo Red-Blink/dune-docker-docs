@@ -1045,7 +1045,7 @@ semantics.
 | POST | `/api/settings/public-directory` | Save public directory and anonymous-count settings | `enabled?`, `anonymousCountEnabled?`, `discordInvite?` |
 | POST | `/api/settings/public-directory/claim` | Claim server listing | `code` |
 
-Settings routes require the appropriate browser-session permissions; scoped API keys cannot use the Settings namespace. Experimental tank changes restart affected running Hagga Sietches. Disabling restores original images and can remove existing tanks; game updates are blocked while the patch is enabled. See [Regis Tanks](../../how-to/regis-tanks.md).
+Settings routes require the appropriate browser-session permissions. Scoped API keys cannot use the Settings namespace. Experimental Tank changes restart affected running Hagga Sietches. Disabling restores the original images and can remove existing Tanks. For version-specific game update behavior, see [Regis Tanks](../../how-to/regis-tanks.md).
 
 ---
 

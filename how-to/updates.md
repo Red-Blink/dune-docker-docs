@@ -11,7 +11,7 @@ Use the **Updates** page. A Console update and a game update are different opera
 
 ## Before Updating
 
-Create a backup, check free space, and read the release notes. Disable Regis Tanks before updating game files. Do not close the task as soon as download progress reaches 100%: deployment and startup checks can still be running.
+Create a backup, check free space, and read the release notes. If Regis Tanks are enabled, check which update behavior your Console uses before proceeding. The released v1.4.69 and subsequent main builds handle Tanks differently. Once the download reaches 100%, wait for deployment and startup checks to finish. [Regis Tanks](regis-tanks.md#disable-tanks-or-update-the-game)
 
 ## After Updating
 

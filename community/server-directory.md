@@ -12,6 +12,12 @@
 
 Claim the listing from Console **Settings** to verify ownership and manage its public profile. Local/LAN-only servers are not listed.
 
+## Choosing Visible Modifiers
+
+On your claimed listing, open **Listing Manager → Edit Public Profile → Edit Visible Modifiers**. Clear a checkbox such as **Building Cost** and select **Save Profile**. The choice applies wherever that modifier appears, including Sietch and Deep Desert groups. Its value in game stays active.
+
+New modifiers are visible by default. The website remembers a hidden modifier even when its value changes or it temporarily returns to default. If every active modifier is hidden, the public profile omits **Active Modifiers**. To show one again, check it and save.
+
 ## Personalized Latency
 
 The directory tests latency from the visitor's browser to participating servers. A direct result uses the server's dedicated UDP `32000–32015` probe range. Permit or forward that range through the host firewall and any upstream internet-to-DMZ firewall or router for the fastest measurement.

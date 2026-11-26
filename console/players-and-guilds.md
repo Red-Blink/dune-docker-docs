@@ -4,6 +4,12 @@ The Players page combines identity, location, progression, inventories, vehicles
 
 ## Player Views
 
+In the Player Summary, **Identity** beside **Teleport** opens the character and account identifiers. The guild badge appears for guild members. Administrators can open Teleport controls or confirm a kick for an online player from the summary.
+
+**Players → Dungeon Runs** shows fastest clears by dungeon and difficulty, along with recorded runs. Filter by dungeon, difficulty, or player. Select a party member to open their summary and review personal bests and recent runs.
+
+Under **Admin → Building Sets**, mission reward placeables include **Mural: Call to Adventure**. For manual Journey completion, review the rewards shown before confirming. The Console grants known unlocks. XP, Solaris, and inventory items are excluded. Unverified game builds require confirmation.
+
 - Character and account identity, online state, map/Sietch, and actual character level.
 - Inventory, crafting/research/building unlocks, and specialization progress.
 - Skill and attribute ranks resolved from the game's cumulative point-cost ladders, including current multi-rank Patch 1.5 abilities.

@@ -16,6 +16,8 @@ Market Bot can reseed NPC listings from the bundled or an imported CSV plan, rem
 
 Bot Items provides per-item enable, price, and listing-count overrides, plus carefully validated additions from the Console catalog.
 
+After a successful Market Bot action, the Console refreshes Exchange counts automatically.
+
 {% hint style="warning" %}
 The game database cannot identify every external bot perfectly. Review owner classification settings before relying on bot/player filters for moderation decisions.
 {% endhint %}

@@ -21,9 +21,9 @@ Stand still on clear, safe ground while spawning so the Console can obtain a fre
 
 Disabling restores the original game image and restarts affected Hagga Sietches. Treat existing tanks as disposable: the disable confirmation warns that tanks will be deleted from Hagga. Do not leave important cargo in them.
 
-Game-server updates are blocked while tanks are enabled. Disable the feature first, complete the game update, and re-enable only when the Console supports the new build. A previously working patch is not automatically safe for a new Funcom build.
+**On released v1.4.69**, a manual game update is blocked while Tanks are enabled. Scheduled updates can opt into **Disable before, restore after the update**. This workflow can leave Tanks disabled while waiting for a newer Console release that supports the updated game build.
 
-The automatic update policy has an explicit **Disable before, restore after the update** option. When enabled, it handles the disable step before a game update and restores tanks only after installing a newer official Console release that supports the new build. Without a qualifying release, tanks stay off. This option does not make an unsupported patch compatible; see [Automatic Restarts and Updates](automation.md).
+**On Console main after v1.4.69**, manual and scheduled updates skip the Tank check when Tanks are off. When enabled, the updater stages the incoming game files and verifies a patched image before stopping the Battlegroup. A compatible update continues with Tanks enabled. If the Console reports **Game Update Paused**, the current Battlegroup keeps running. Wait for Tank support, or explicitly disable Tanks in **Settings → Experimental Features** and retry. Starting Hagga with the stock image can remove existing Tanks.
 
 ## Known Limitations
 

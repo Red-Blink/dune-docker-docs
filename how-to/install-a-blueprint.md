@@ -21,6 +21,10 @@ An import adds a blueprint item, not a completed base. You still place and build
 
 The Blueprints tab also offers a community browser for installing shared designs directly. A manual JSON download is useful for private designs or files someone sends you.
 
+## If Equipment Projects at an Angle
+
+Console v1.4.68 corrected equipment rotation for file imports and Community Blueprint installs. If the walls appear correct but the equipment in an older Solido projects tilted or floating, reimport the original JSON or reinstall the community design to obtain a corrected Solido.
+
 ## If It Does Not Appear
 
 Check that the import succeeded for the correct character, that their backpack has space, and that they logged out and back in after the import. If it failed, read the Console's result message before trying again. Do not restore a whole server backup just because a blueprint is not visible yet.

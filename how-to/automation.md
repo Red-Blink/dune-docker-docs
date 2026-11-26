@@ -8,6 +8,8 @@ Open **Admin Tools → Schedule Server Restart → Daily Restart**. Enable the s
 
 The displayed schedule uses **local server time**, not necessarily your browser's timezone. Check the status and time shown after saving. Use the Restart Queue for supported changes you want to collect for a later restart rather than applying each immediately.
 
+From v1.4.69, a scheduled restart skips a Battlegroup you manually stopped. Start it explicitly when you want it online again.
+
 ## Automatic Game Updates
 
 Open **Updates** and configure automatic game updates. Review all of these choices:
@@ -17,9 +19,8 @@ Open **Updates** and configure automatic game updates. Review all of these choic
 - Whether players should be notified and the warning times.
 - Whether to wait for an empty server, and the maximum wait.
 - **Update the Console after a game update**: check for and install a newer official Dune Docker release after updating the game.
-- **Disable before, restore after the update** under Regis Tanks: explicitly allow the automatic update workflow to turn tanks off before downloading game files.
 
-Checking for updates alone does not install them. A busy server can delay application according to the wait policy. Without the tank-management option, an update is blocked while tanks are enabled. With it, the workflow must confirm tanks are off before continuing. It restores them only after a newer official Dune Docker release has been installed and supports the updated game build; otherwise tanks remain off. Review the reported restore status. See [Regis Tanks](regis-tanks.md).
+Checking for updates alone does not install them. A busy server can delay installation according to the wait policy. On v1.4.69, **Disable before, restore after the update** opts into the older Tank management workflow. On Console main after v1.4.69, automatic updates use the same Tank compatibility check as manual updates. A compatible update keeps Tanks enabled. An unverified update pauses before shutdown. [Regis Tanks](regis-tanks.md)
 
 Automatic Console updating is optional; checking for game updates does not by itself enable it.
 
