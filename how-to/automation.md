@@ -20,7 +20,9 @@ Open **Updates** and configure automatic game updates. Review all of these choic
 - Whether to wait for an empty server, and the maximum wait.
 - **Update the Console after a game update**: check for and install a newer official Dune Docker release after updating the game.
 
-Checking for updates alone does not install them. A busy server can delay installation according to the wait policy. On v1.4.69, **Disable before, restore after the update** opts into the older Tank management workflow. On Console main after v1.4.69, automatic updates use the same Tank compatibility check as manual updates. A compatible update keeps Tanks enabled. An unverified update pauses before shutdown. [Regis Tanks](regis-tanks.md)
+To receive restart and update notifications in Discord or another service, configure [Webhooks](../console/settings.md#webhook-notifications).
+
+Checking for updates alone does not install them. A busy server can delay installation according to the wait policy. On v1.4.69, **Disable before, restore after the update** opts into the older Tank management workflow. From v1.4.70, automatic updates use the same Tank compatibility check as manual updates. A compatible update keeps Tanks enabled. An unverified update pauses before shutdown. [Regis Tanks](regis-tanks.md)
 
 Automatic Console updating is optional; checking for game updates does not by itself enable it.
 

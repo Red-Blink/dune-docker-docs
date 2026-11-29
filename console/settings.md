@@ -2,6 +2,12 @@
 
 Settings contains installation-wide choices such as Console access, public directory participation, Player Portal behavior, performance and memory options, Discord integration, server hostname and datacenter identity, and other server configuration.
 
+## Webhook Notifications
+
+To receive notifications when a Battlegroup restart finishes or a game or Console update becomes available, open **Settings → Webhooks → Add Webhook**. Choose **Discord** or **Generic JSON**, paste the public HTTPS webhook URL, and select the events you want. Select **Save Webhooks**, then **Send Test** to confirm delivery.
+
+You can configure up to five destinations. Enable **Include map and service restarts** if you want notifications for individual restarts as well. Update checks default to once an hour. Each destination shows its last delivery result. Saved URLs and optional signing secrets stay hidden. [Delivery behavior and JSON payload reference](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.70/docs/integrations/webhooks/README.md)
+
 ## Privacy Controls
 
 All external community services are optional. Public listing, anonymous project usage reporting, Player Portal, and character-level publication are controlled independently according to the settings shown in the Console.

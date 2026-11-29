@@ -10,7 +10,7 @@ The Restart Queue can delay a restart, announce checkpoints in game, and avoid u
 
 In **Server Control → Server Configurations**, switching between **Local** and **Public** applies a new network address. Director, Gateway, Survival_1, and Overmap restart if running. Players on affected maps disconnect, and startup can take several minutes. A title change restarts the running Director and Gateway. When Director restarts, a running Survival_1 also restarts to register again.
 
-On Console main after v1.4.69, **Save Settings** names the current restart step. You can navigate elsewhere in the Console and return to Server Control to see progress or the final result. Wait for readiness before inviting players to reconnect.
+From v1.4.70, **Save Settings** names the current restart step. You can navigate elsewhere in the Console and return to Server Control to see progress or the final result. Wait for readiness before inviting players to reconnect.
 
 ## Logs
 

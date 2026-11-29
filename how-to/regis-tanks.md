@@ -23,7 +23,7 @@ Disabling restores the original game image and restarts affected Hagga Sietches.
 
 **On released v1.4.69**, a manual game update is blocked while Tanks are enabled. Scheduled updates can opt into **Disable before, restore after the update**. This workflow can leave Tanks disabled while waiting for a newer Console release that supports the updated game build.
 
-**On Console main after v1.4.69**, manual and scheduled updates skip the Tank check when Tanks are off. When enabled, the updater stages the incoming game files and verifies a patched image before stopping the Battlegroup. A compatible update continues with Tanks enabled. If the Console reports **Game Update Paused**, the current Battlegroup keeps running. Wait for Tank support, or explicitly disable Tanks in **Settings → Experimental Features** and retry. Starting Hagga with the stock image can remove existing Tanks.
+**From v1.4.70**, manual and scheduled updates skip the Tank check when Tanks are off. When enabled, the updater stages the incoming game files and verifies a patched image before stopping the Battlegroup. A compatible update continues with Tanks enabled. If the Console reports **Game Update Paused**, the current Battlegroup keeps running. Wait for Tank support, or explicitly disable Tanks in **Settings → Experimental Features** and retry. Starting Hagga with the stock image can remove existing Tanks.
 
 ## Known Limitations
 

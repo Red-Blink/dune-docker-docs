@@ -29,7 +29,7 @@ Opening this optional range is not required for listing or joining a server. If 
 On the directory, **My Characters** keeps the full server list visible but moves servers containing the signed-in user's characters to the top. The LVL column shows a highlighted level badge where a matching character exists and `-` otherwise.
 
 {% hint style="info" %}
-Directory ranking is recalculated from the website's ranking period; it is not a permanent position and does not update from a single momentary player-count spike.
+The top ten require an online server with at least seven accumulated days of public listing. The score gives 50% weight to playable uptime over 30 days, 20% to playable uptime over seven days, and up to 30% to average player activity over seven days. Activity earns its full weight after a full week of public tracking in that window.
 {% endhint %}
 
 ## Public Gameplay and Transfer Information

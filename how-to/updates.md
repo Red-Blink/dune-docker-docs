@@ -11,7 +11,7 @@ Use the **Updates** page. A Console update and a game update are different opera
 
 ## Before Updating
 
-Create a backup, check free space, and read the release notes. If Regis Tanks are enabled, check which update behavior your Console uses before proceeding. The released v1.4.69 and subsequent main builds handle Tanks differently. Once the download reaches 100%, wait for deployment and startup checks to finish. [Regis Tanks](regis-tanks.md#disable-tanks-or-update-the-game)
+Create a backup, check free space, and read the release notes. If Regis Tanks are enabled, check which update behavior your Console uses before proceeding. Version 1.4.70 checks the new game build for compatibility before stopping a Battlegroup with Tanks enabled. Once the download reaches 100%, wait for deployment and startup checks to finish. [Regis Tanks](regis-tanks.md#disable-tanks-or-update-the-game)
 
 ## After Updating
 

@@ -1034,6 +1034,9 @@ semantics.
 
 | Method | Route | Description | Parameters |
 |--------|-------|-------------|------------|
+| GET | `/api/settings/webhooks` | Read notification settings, limits and last delivery status. Requires `settings:read`. Saved URLs and secrets are omitted. | None |
+| POST | `/api/settings/webhooks` | Replace webhook settings. Requires `settings:write`. | `updateCheckMinutes`, `webhooks` |
+| POST | `/api/settings/webhooks/test` | Send a test to a saved destination. Requires `settings:write`. | `id` |
 | POST | `/api/settings/admin-password` | Change admin password | `currentPassword`, `newPassword` |
 | POST | `/api/settings/web-port` | Change web console port | `port` (number 1-65535) |
 | POST | `/api/settings/server-startup` | Save whether the Battlegroup starts automatically after host boot; does not immediately start or stop it | `autoStartBattlegroup` (boolean) |

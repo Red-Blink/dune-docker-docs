@@ -10,9 +10,7 @@ Browse the dashboard, Server Control, players and inventories, guilds, bases, ve
 
 The preview uses fictional sample data. Some values and details are simplified or not fully populated, and its displayed version identifies the interface being demonstrated. It is not a live community server, and it does not connect to your installation.
 
-The current preview includes the v1.4.69 **Skin & Layout Studio**, the redesigned Player Summary, Dungeon Runs, and subsequent changes from Console main. Try the wand in the header to change your browser's layout, or open **Players → Dungeon Runs** and select a party member to see their summary. [v1.4.69 release notes](https://github.com/Red-Blink/dune-awakening-selfhost-docker/releases/tag/v1.4.69)
-
-The preview follows the Console's current `main` branch, including changes awaiting the next release. It excludes unmerged features. A preview label does not mean a new Console release has been published.
+The preview follows the latest public Console release, currently **v1.4.70**. Open **Settings → Webhooks** to explore a sample Discord notification destination. You can also try the layout wand in the header or open a party member's summary in **Players → Dungeon Runs**. [v1.4.70 release notes](https://github.com/Red-Blink/dune-awakening-selfhost-docker/releases/tag/v1.4.70)
 
 Server management actions are disabled. You cannot restart services, change a real player's inventory, initialize a database, install an addon, upload a backup, or submit a real translation correction from the preview. An enabled-looking control is not permission to carry out an operation against a real server.
 
