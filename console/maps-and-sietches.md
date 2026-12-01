@@ -11,6 +11,20 @@ The Maps page controls how each game map is hosted and displays the effective Si
 
 Existing per-map settings are retained when changing unrelated maps. The Console reports the exact services affected before applying a change.
 
+## Polar Sink and The Facility
+
+{% hint style="warning" %}
+After installing Console v1.4.71 and the Blood and Ice Game Update, restart the Battlegroup once and wait for it to return to Ready. This registers the new maps. Players still need to unlock Polar Sink through the in-game Journey.
+{% endhint %}
+
+Open **Maps → Polar Sink → Edit** to set **Maximum Worlds** and **Memory per World**. In **Always On** mode, **Always On Worlds** sets how many worlds stay up. Additional worlds can start on demand within the maximum. In **Dynamic** mode, worlds start when players need them and stop when idle.
+
+Each world has its own status, memory usage, and edit controls. Changing **Memory per World** updates running worlds that inherit the default. A world with its own limit keeps it until you edit it or select **Use Default Memory**. The parent row shows combined memory for running worlds.
+
+**Restart All Worlds** waits for each running world to become ready before restarting the next. **Force Despawn All Worlds** disconnects players in the affected worlds. Always On worlds will start again automatically. Choose a world’s **Edit** button when you only want to manage that world.
+
+Raising **Maximum Worlds** registers additional worlds through the coordinated restart described in the Console confirmation. Lowering the cap preserves existing partitions and saved bases. **The Facility** is an on-demand dungeon.
+
 ## Sietches
 
 For step-by-step instructions, see [Set a Sietch Password](../how-to/sietch-password.md), [Rename or Add Sietches](../how-to/manage-sietches.md), and [Change Game Ports](../how-to/change-game-ports.md). Name/password edits restart the affected running Sietch; changing the active count has additional registration effects described in the guide.

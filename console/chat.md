@@ -1,6 +1,6 @@
 # Chat History
 
-**Chat** provides searchable history of newly published in-game messages. This feature is in the next Console version; older releases may not show the page.
+**Chat** provides searchable history of newly published in-game messages, with map and guild names where the game provides them.
 
 ## Enable Collection
 

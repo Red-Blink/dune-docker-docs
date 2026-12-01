@@ -20,11 +20,13 @@ Checks the latest public GitHub release and installs a selected release. The upd
 
 Release notes may require a Battlegroup restart when an update changes a running service such as the Autoscaler. Rebuilding the Console alone does not reload those processes; follow the update note for the version you install.
 
+For v1.4.71, [restart the Battlegroup once](maps-and-sietches.md#polar-sink-and-the-facility) after installing both the Console release and the Blood and Ice Game Update so the new maps can register.
+
 ## QA Tester Access
 
 Approved community members can authorize with Discord. The authorization broker verifies an allowed role and grants access to **Apply Pre-Release**, which installs current GitHub `main` when it is newer than the local build. **Reinstall Latest Public Release** returns the installation to the clean released codebase.
 
-The recognized roles are managed by the project community. Authorization is per Console and should only be completed from a Console the user trusts.
+The recognized roles are managed by the project community. Authorization is per Console and stays signed in across Console restarts while the grant is valid. Complete authorization only from a Console you trust.
 
 Need to return to an earlier release? Follow [Restore a Previous Version](restore-previous-version.md).
 

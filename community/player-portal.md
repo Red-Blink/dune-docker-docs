@@ -14,6 +14,10 @@ Depending on enabled features, a player can see character and Sietch information
 
 This distinction allows an owner to publish a server listing while keeping all player data local.
 
+## Personal Storage
+
+With an updated Console, the Portal storage snapshot lists containers from active worlds and bases personally owned by the linked character. Base names and container information help you find items by location. The Portal indicates when the server capped the snapshot, so its totals can represent only the items received.
+
 ## Map Freshness
 
 World layers must come from a recent server snapshot. When the snapshot is missing, older than three minutes, or belongs to an expired Deep Desert cycle, the portal shows **Awaiting Server Sync** and withholds stale world markers, seed and countdown. It checks more frequently while waiting for a fresh upload.

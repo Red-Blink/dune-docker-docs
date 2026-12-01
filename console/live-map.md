@@ -1,6 +1,8 @@
 # Live Map
 
-The Live Map renders selected Hagga Basin or Deep Desert partitions with live and static layers, coordinates, map bounds, Coriolis information, and linked administration actions. Deep Desert uses the game's cartography terrain when the matching assets are available and falls back safely when they are not.
+The Live Map renders selected Hagga Basin, Deep Desert, and Polar Sink partitions with live and static layers, coordinates, map bounds, and linked administration actions. Deep Desert also shows Coriolis information and uses the game's cartography terrain when matching assets are available.
+
+Polar Sink includes its own terrain, regions, points of interest, enemy camps, and heat sources. Pick a world from the partition selector. See [Polar Sink and The Facility](maps-and-sietches.md#polar-sink-and-the-facility) if the map has not appeared after updating.
 
 ## Layers
 

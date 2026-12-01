@@ -14,7 +14,7 @@ The header's language icon opens [Languages and Translation Corrections](languag
 
 In v1.4.69, select the wand in the header to open **Skin & Layout Studio**. Under **Skin Presets**, filter the 66 built-in palettes or choose a preset. Use **Object & Widget Layout** to rearrange widgets, group related controls, or create a dashboard containing sections from several pages. You can save a profile, share it as JSON, or restore the standard layout. These preferences apply to your browser.
 
-These pages describe current development as well as released behavior. If a page is missing from your installation, check **Updates** and the release notes. The public preview follows current `main`; features awaiting a release are identified as such.
+These pages describe current development as well as released behavior. If a page is missing from your installation, check **Updates** and the release notes. The public preview follows the latest published Console release.
 
 Before installing, [explore the Console with sample data](../community/console-preview.md).
 

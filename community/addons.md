@@ -22,6 +22,8 @@ Enable or disable the addon with its status control. Use the **Sub-Menu** option
 
 Catalog lifecycle status is maintained by the project owner. It is separate from whether your installed addon is enabled. A passing metadata/package check verifies the package contract; it does not prove every workflow works in the Console sandbox.
 
+Select **Refresh** on the Addons page to check the community catalog for recently published addons or versions.
+
 ## Remove an Addon
 
 Read the Uninstall confirmation. Removal disables the addon and deletes its installed files and Console-managed jobs/data. An independently installed external daemon may require separate cleanup unless the Console explicitly supports that addon's removal.
