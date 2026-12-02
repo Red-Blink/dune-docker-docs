@@ -21,9 +21,11 @@ Open **Maps → Polar Sink → Edit** to set **Maximum Worlds** and **Memory per
 
 Each world has its own status, memory usage, and edit controls. Changing **Memory per World** updates running worlds that inherit the default. A world with its own limit keeps it until you edit it or select **Use Default Memory**. The parent row shows combined memory for running worlds.
 
+In the Polar Sink edit dialog, set an individual world's combat mode to **PvE** or **PvP**. The Console reads existing settings and shows the configured mode beside each world. If a change requires a restart, follow the Console confirmation.
+
 **Restart All Worlds** waits for each running world to become ready before restarting the next. **Force Despawn All Worlds** disconnects players in the affected worlds. Always On worlds will start again automatically. Choose a world’s **Edit** button when you only want to manage that world.
 
-Raising **Maximum Worlds** registers additional worlds through the coordinated restart described in the Console confirmation. Lowering the cap preserves existing partitions and saved bases. **The Facility** is an on-demand dungeon.
+Raising **Maximum Worlds** registers additional worlds through the coordinated restart described in the Console confirmation. Lowering the cap preserves existing partitions and saved bases. **The Facility** is an on-demand dungeon that admits one party of up to four players per copy.
 
 ## Sietches
 
@@ -42,6 +44,8 @@ Cleanup for these activity maps runs after shutdown. A cleanup problem is report
 For ordinary difficulty controls, start with [Change Gameplay Settings](../how-to/gameplay-settings.md). Custom Settings, legacy UserGame/UserEngine controls, Spice Fields, and CHOAM Terminals serve different purposes; they are not interchangeable editors.
 
 Interactive Modifiers can place a CHOAM terminal at a trade post's shipped position or capture a custom position from a standing player. The Console waits for a fresh game position update, validates that the result remains close to the selected trade post, and lets you save or apply it. An installed terminal must be reinstalled to move, and its map must restart before the new position appears in game.
+
+Select **Polar Cap Trade Post** to install the terminal in selected active Polar Sink worlds.
 
 ## Current Story Maps
 

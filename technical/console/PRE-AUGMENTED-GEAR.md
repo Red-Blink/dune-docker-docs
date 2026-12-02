@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-The admin console supports augmenting weapons and armor through two endpoints:
+The Console supports augmenting eligible inventory items through two endpoints:
 
 1. **Apply to existing item** — `POST /api/players/:id/augment-item`
 2. **Pre-augmented grant by template ID** — `POST /api/players/:id/give-item-id` with `augments`
@@ -20,6 +20,10 @@ Both write to `dune.items.stats` under `FAugmentedItemStats`. The player must be
 **Slot limits enforced by specialization keystones:**
 - **Weapons**: up to 3 augments (Crafting keystones 44-49)
 - **Clothing/armor**: up to 2 augments (Crafting keystones 42-43)
+- **Unique Plastanium shields and power packs**: 1 augment with Blood and Ice (Crafting keystone 211)
+- **Unique Plastanium vehicle PSUs**: up to 2 augments with Blood and Ice (Crafting keystones 222 and 228)
+
+The additional slots use exact item IDs and game compatibility tags. To augment an existing PSU in the inventory editor, the player must carry it in their inventory.
 
 Both flows auto-purchase missing Crafting specialization keystones via
 `ensureAugmentSlotKeystones()`.

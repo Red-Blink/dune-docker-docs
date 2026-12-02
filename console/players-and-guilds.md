@@ -6,6 +6,10 @@ The Players page combines identity, location, progression, inventories, vehicles
 
 In the Player Summary, **Identity** beside **Teleport** opens the character and account identifiers. The guild badge appears for guild members. Administrators can open Teleport controls or confirm a kick for an online player from the summary.
 
+On supported Blood and Ice builds, **Wallet** shows the character's **Processed Ice** inventory total, and **Vitals** reports **Sunstroke** and **Frostbite** when the game provides those values.
+
+The **Water Discipline** tab in **Research** groups the Blood and Ice entries by section. Eligible groups can be unlocked together. Entries locked by the game still require the character to meet the in-game requirement.
+
 **Players → Dungeon Runs** shows fastest clears by dungeon and difficulty, along with recorded runs. Filter by dungeon, difficulty, or player. Select a party member to open their summary and review personal bests and recent runs.
 
 Under **Admin → Building Sets**, mission reward placeables include **Mural: Call to Adventure**. For manual Journey completion, review the rewards shown before confirming. The Console grants known unlocks. XP, Solaris, and inventory items are excluded. Unverified game builds require confirmation.
