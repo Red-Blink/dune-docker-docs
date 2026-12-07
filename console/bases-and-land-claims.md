@@ -8,10 +8,10 @@ The global Bases page lists all detected claims. Expand a base to work with powe
 
 ## Common Actions
 
-- Inspect building-piece and placeable counts.
+- Inspect building-piece and placeable counts and compare held generator fuel with capacity.
 - Refill generators or water manually, or configure automatic refill.
 - Tune generator and water auto-refill thresholds and scan intervals from the Bases settings control. These policies are separate from enrolling an individual base.
-- Inspect storage and supported container contents.
+- Inspect storage and supported container contents. Give, Fill, and Add respect the item restrictions on specialized storage containers.
 - Manage owner, co-owner, and associate permissions.
 - Set Public, Guild, Associate, Co-Owner, or Owner access on individual doors and devices. Changes for a running map are queued until restart so the Console does not show permissions the game has not loaded.
 - Transfer an unclaimed base to the Server custodian before assigning access.
@@ -24,7 +24,9 @@ Picked-up bases are managed through the base-backup tools, separately from live 
 
 ## Land Claim Editor
 
-The Land Claim Editor displays the horizontal staking-unit grid and vertical expansion around the selected Sub-Fief. It can add or remove claim segments and set vertical expansion within the game's effective limit. Changes create a **Restore Safety Backup** and require a Hagga Basin restart before the game loads the edited claim geometry.
+The Land Claim Editor displays the horizontal staking-unit grid and vertical expansion around the selected Sub-Fief. It can add or remove claim segments and set vertical expansion within the game's effective limit. Changes create a **Restore Safety Backup**. Restart the affected world so the game loads the edited claim.
+
+On Polar Sink, the original Sub-Fief counts toward the map's claim limits. The Console displays the supported number of expansions for that map.
 
 {% hint style="danger" %}
 Database-level claim editing can place a claim across a region where the game still independently prohibits construction. Claim ownership does not guarantee every world blocker becomes buildable.

@@ -2,6 +2,10 @@
 
 The Database page provides schema/table discovery, column inspection, row previews, export, and a guarded raw SQL workspace.
 
+**Database Status** stays above the tabs and shows the connection state, database name, and number of Dune tables. Select **Refresh Status** to recheck the connection or **Connection Details** to inspect the host, port, database user, and PostgreSQL version.
+
+**Tables** opens by default, with **Refresh Tables** beside the table search. Use **Access** for database passwords and SSH tunnel setup, **Column Search** to find schema fields, and **SQL Console** for queries.
+
 Read-only exploration is the safest use. Destructive SQL requires explicit authorization and can bypass game invariants that the guided Console normally protects.
 
 ## Good Practice

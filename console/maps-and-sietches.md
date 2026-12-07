@@ -2,6 +2,8 @@
 
 The Maps page controls how each game map is hosted and displays the effective Sietch or instance name.
 
+The overview groups maps and their worlds and shows each row's running status, player count, and memory. Review staged mode changes before saving. Select **Open Memory & Startup** for shared memory protection and startup settings.
+
 ## Map Modes
 
 - **Dynamic** starts and stops a map according to demand.
@@ -46,6 +48,10 @@ For ordinary difficulty controls, start with [Change Gameplay Settings](../how-t
 Interactive Modifiers can place a CHOAM terminal at a trade post's shipped position or capture a custom position from a standing player. The Console waits for a fresh game position update, validates that the result remains close to the selected trade post, and lets you save or apply it. An installed terminal must be reinstalled to move, and its map must restart before the new position appears in game.
 
 Select **Polar Cap Trade Post** to install the terminal in selected active Polar Sink worlds.
+
+## Instanced Map Return Grace Period
+
+On Funcom 1.6.0.1 and later, **Maps → Modifiers → Custom Settings** exposes **Instanced Map Return Grace Period (Seconds)**. It controls how long a player's slot is held after they leave an instanced world through supported travel. The stock value is 30 minutes. The Facility has a separate grace period. Apply this setting globally and restart the Battlegroup to load it.
 
 ## Current Story Maps
 

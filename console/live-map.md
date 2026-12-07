@@ -2,6 +2,8 @@
 
 The Live Map renders selected Hagga Basin, Deep Desert, and Polar Sink partitions with live and static layers, coordinates, map bounds, and linked administration actions. Deep Desert also shows Coriolis information and uses the game's cartography terrain when matching assets are available.
 
+Hagga Basin has high-resolution terrain, region outlines, and hazard areas. Point-of-interest tooltips show available resource or activity details. The Console also shows native exploration locations and heat sources when the server reports them.
+
 Polar Sink includes its own terrain, regions, points of interest, enemy camps, and heat sources. Pick a world from the partition selector. See [Polar Sink and The Facility](maps-and-sietches.md#polar-sink-and-the-facility) if the map has not appeared after updating.
 
 ## Layers

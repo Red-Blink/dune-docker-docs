@@ -22,7 +22,15 @@ Enable or disable the addon with its status control. Use the **Sub-Menu** option
 
 Catalog lifecycle status is maintained by the project owner. It is separate from whether your installed addon is enabled. A passing metadata/package check verifies the package contract; it does not prove every workflow works in the Console sandbox.
 
-Select **Refresh** on the Addons page to check the community catalog for recently published addons or versions.
+Select **Refresh Addons** to check the community catalog for recently published addons or versions.
+
+## Test a Local Addon
+
+Console administrators can select **Addons → Enable Addon Testing**. The feature starts off. Upload a UI addon ZIP with `addon.json` at its root, review the permissions, and select **Approve & Open Preview**.
+
+The preview can read approved Console data and use its own test storage. SQL, rewards, player messages, and scheduled jobs are unavailable in this panel. **Preview Diagnostics** shows recent frontend errors and rejected Console calls.
+
+**Replace Build** accepts a ZIP with the same version number. **Restore Previous Build** brings back the previous ZIP and its test data. **Remove Test Builds** clears both test copies. Community and installed addons keep their own files, permissions, and data.
 
 ## Remove an Addon
 

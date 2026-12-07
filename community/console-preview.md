@@ -10,7 +10,7 @@ Browse the dashboard, Server Control, players and inventories, guilds, bases, ve
 
 The preview uses fictional sample data. Some values and details are simplified or not fully populated, and its displayed version identifies the interface being demonstrated. It is not a live community server, and it does not connect to your installation.
 
-The preview follows the latest public Console release, currently **v1.4.72**. Open **Maps → Polar Sink** to see two sample worlds and their individual combat modes and memory usage, or **Settings → Notifications** to explore a sample Discord webhook. [v1.4.72 release notes](https://github.com/Red-Blink/dune-awakening-selfhost-docker/releases/tag/v1.4.72)
+The preview follows **v1.4.74**. Open **Server Control → Doctor Diagnostics** to see a sample cleanup schedule, **Database** to check the connection card, or **Maps** to explore the grouped overview and Polar Sink worlds. [v1.4.74 release notes](https://github.com/Red-Blink/dune-awakening-selfhost-docker/releases/tag/v1.4.74)
 
 Server management actions are disabled. You cannot restart services, change a real player's inventory, initialize a database, install an addon, upload a backup, or submit a real translation correction from the preview. An enabled-looking control is not permission to carry out an operation against a real server.
 

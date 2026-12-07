@@ -39,3 +39,7 @@ Choose a strong passphrase and keep it somewhere separate from the archive. The 
 On a new host, the first-run wizard can install the required game files and restore a system backup before the Battlegroup is started. A restore previews its effects first, preserves the replaced local state in a safety copy, restores the database and configuration, starts the restored Battlegroup, and reloads the Console. A restore launched later from the Backups page instead leaves Dune services stopped for you to start from Server Control after reviewing the result.
 
 See [Database and System Backups](../technical/console/database-backups.md) for migration steps, identity choices, retention, security, and command-line equivalents.
+
+## Server Transfer Import
+
+Use [Server Transfer Import](../how-to/import-server-transfer.md) to migrate players or bases from a compatible self-hosted database, including CubeCoders AMP.

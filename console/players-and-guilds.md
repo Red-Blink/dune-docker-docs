@@ -4,6 +4,8 @@ The Players page combines identity, location, progression, inventories, vehicles
 
 ## Player Views
 
+**Specialization** lists each track's keystones and shows which ones the character owns. **Customizations** reports the character's cosmetic unlocks. On supported builds, the Summary's **Vitals** shows the persisted Frostbite stack count.
+
 In the Player Summary, **Identity** beside **Teleport** opens the character and account identifiers. The guild badge appears for guild members. Administrators can open Teleport controls or confirm a kick for an online player from the summary.
 
 On supported Blood and Ice builds, **Wallet** shows the character's **Processed Ice** inventory total, and **Vitals** reports **Sunstroke** and **Frostbite** when the game provides those values.

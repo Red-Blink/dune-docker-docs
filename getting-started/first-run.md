@@ -1,6 +1,6 @@
 # First Run
 
-The first login opens guided setup. Complete each step in order; the Console validates required files and services before presenting normal administration pages.
+The first login opens a welcome screen with a step-by-step setup guide. The progress bar shows your active step and the steps you've completed. The Console validates required files and services before opening the administration pages.
 
 Choose **Deploy a New Server** for a new world. If you are replacing an existing Dune Docker host, choose **Restore a Dune Docker System Backup** instead. Upload the encrypted archive downloaded from the old host, install the game files when prompted, preview the restore, and then apply it. The wizard starts the restored Battlegroup and reloads the Console when it finishes. The archive's passphrase is required and cannot be recovered. See [Backups and Restore](../console/backups-and-restore.md).
 

@@ -4,11 +4,13 @@
 
 Use **Home** for Battlegroup-level Start, Stop, and Restart actions and a summarized readiness view. **Server Control** exposes individual services and map processes when a narrower restart is appropriate.
 
+Open **Manage** for battlegroup controls, individual services, and server settings. **Health** shows readiness, service status, and network checks. **Doctor Diagnostics** contains the diagnostic report and Docker cleanup.
+
 The Restart Queue can delay a restart, announce checkpoints in game, and avoid unexpectedly disconnecting active players. A deferred restart leaves the current process running and applies the change at the next restart.
 
 ## Changing Server Mode or Title
 
-In **Server Control → Server Configurations**, switching between **Local** and **Public** applies a new network address. Director, Gateway, Survival_1, and Overmap restart if running. Players on affected maps disconnect, and startup can take several minutes. A title change restarts the running Director and Gateway. When Director restarts, a running Survival_1 also restarts to register again.
+In **Server Control → Manage → Server Settings**, switching between **Local** and **Public** applies a new network address. Director, Gateway, Survival_1, and Overmap restart if running. Players on affected maps disconnect, and startup can take several minutes. A title change restarts the running Director and Gateway. When Director restarts, a running Survival_1 also restarts to register again.
 
 From v1.4.70, **Save Settings** names the current restart step. You can navigate elsewhere in the Console and return to Server Control to see progress or the final result. Wait for readiness before inviting players to reconnect.
 
@@ -41,6 +43,8 @@ Restart History is closed by default; select its bar to expand it. **Last Battle
 
 ## Disk Cleanup
 
-Server Control can clean obsolete Docker images or build cache. Review the action's scope and wait for its final result. Cleanup progress and its result remain visible when you leave the page and return within the same Console session.
+Open **Server Control → Doctor Diagnostics → Docker Cleanup** for manual cleanup or to turn on **Automatic Cleanup**. Automatic cleanup is off by default. Once enabled, it runs every seven days while the Console is running. The panel displays the next scheduled run and the last result.
+
+Automatic cleanup removes unused images and build cache across the Docker host. Images used by running or stopped containers and configured startup images are kept. Future builds may need to download or rebuild removed layers. Manual cleanup progress and its result remain visible when you leave the page and return within the same Console session.
 
 Image/cache cleanup does not expand a filesystem or replace backup management. See [Memory and Map Capacity](../operations/memory-and-capacity.md#disk-space-and-host-storage) when the host's available space is smaller than its virtual disk.
