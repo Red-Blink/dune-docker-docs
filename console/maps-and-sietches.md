@@ -2,7 +2,7 @@
 
 The Maps page controls how each game map is hosted and displays the effective Sietch or instance name.
 
-The overview groups maps and their worlds and shows each row's running status, player count, and memory. Review staged mode changes before saving. Select **Open Memory & Startup** for shared memory protection and startup settings.
+The overview groups maps and their worlds and shows each row's running status, player count, and memory. Review staged mode changes before saving. Select **Memory & Startup** for shared memory protection and startup settings.
 
 ## Map Modes
 
