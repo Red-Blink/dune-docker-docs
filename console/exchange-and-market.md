@@ -16,6 +16,10 @@ Market Bot can reseed NPC listings from the bundled or an imported CSV plan, rem
 
 Bot Items provides per-item enable, price, and listing-count overrides, plus carefully validated additions from the Console catalog. Listings use the game's categories. The bundled seed plan includes Blood and Ice items on supported servers.
 
+The bundled plan skips 33 Polar Cap schematics that native vendors sell only for Processed Ice or House Scrip. Enable Polar Cap content and set your own Solari prices in a custom seed plan if you want the bot to list them. Run **Reseed → Run Reseed Now** to refresh existing bot listings after updating to v1.4.76.
+
+On game version 1.6.0.1, all buyback pricing modes stay below the lowest recorded Solari vendor price for the same item and grade when the Console has a reference price. This ceiling affects buyback only. You still control what the bot charges for its listings.
+
 After a successful Market Bot action, the Console refreshes Exchange counts automatically.
 
 {% hint style="warning" %}

@@ -285,6 +285,12 @@ tabs (Garments, Utility, Augmentations, Misc) already match their intended
 folder families; ranged weapons were corrected separately. A reseed is
 required for already-listed NPC orders to pick up the new masks.
 
+### Native vendor prices on 1.6.0.1
+
+On game server build 2196818, buyback uses a per-unit ceiling one Solari below the lowest recorded vendor price for the listing's exact item and grade. It applies after the configured buyback basis, including when the market price for a different grade provides the fallback. The reference uses explicit Solari purchase offers from Steam build 27097626. Other game builds use the configured buyback basis.
+
+The bundled seed plan skips 33 Polar Cap schematics with offers exclusively in Processed Ice or House Scrip. Custom plans can include them with explicit Solari prices when the Polar Cap content pack is enabled.
+
 ### Bot items (catalog overrides)
 
 The **Bot items** tab, alongside the read-only **Exchange** tab, lets an admin
