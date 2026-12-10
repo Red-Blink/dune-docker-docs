@@ -11,6 +11,14 @@ Admin Tools collects actions that operate on players, maps, inventory, progressi
 - Schedule daily or weekly map messages in a chosen timezone.
 - Configure restart warnings and other operational announcements.
 
+## Live Tools
+
+**Player Actions** stays at the top of Live Tools while you switch between Private Messages, Broadcasts, and Announcements.
+
+To leave a private message, open **Private Messages → Message on Next Login**. Start typing a character name or player ID, select one or more matches, and remove any recipient you added by mistake. Enter the message and select **Queue Message**. Each recipient gets a private in-game message on their next login. You can review or cancel pending messages in the queue.
+
+Use **Broadcasts** for server-wide and map messages. Use **Announcements** to configure the message of the day and join or leave messages.
+
 ## Care Packages
 
 Care Packages bundle grants for manual delivery or automatic rules such as first seen. Delivery history is tied to the player's Funcom identity, not merely a character name, so deleting and recreating a character does not normally qualify the same account again.

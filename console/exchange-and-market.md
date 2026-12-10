@@ -18,7 +18,9 @@ Bot Items provides per-item enable, price, and listing-count overrides, plus car
 
 The bundled plan skips 33 Polar Cap schematics that native vendors sell only for Processed Ice or House Scrip. Enable Polar Cap content and set your own Solari prices in a custom seed plan if you want the bot to list them. Run **Reseed → Run Reseed Now** to refresh existing bot listings after updating to v1.4.76.
 
-On game version 1.6.0.1, all buyback pricing modes stay below the lowest recorded Solari vendor price for the same item and grade when the Console has a reference price. This ceiling affects buyback only. You still control what the bot charges for its listings.
+On game versions 1.6.0.1 and 1.6.0.2, all buyback pricing modes stay below the lowest reference Solari vendor price for the same item and grade when a reference exists. Version 1.6.0.2 carries forward the verified 1.6.0.1 prices, assuming those purchase offers are unchanged. You still control what the bot charges for its listings.
+
+**Download CSV** and **Save as New Plan** include the selected plan's item price, quantity, enabled settings, and custom additions. The bot skips disabled grades during buyback.
 
 After a successful Market Bot action, the Console refreshes Exchange counts automatically.
 

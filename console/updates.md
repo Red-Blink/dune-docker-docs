@@ -12,11 +12,15 @@ After new game files are installed, Dune Docker runs Funcom's database migration
 
 If a migration fails, the update stops instead of starting newer game binaries against an older database. Run `runtime/scripts/update-db.sh` to retry it and keep the complete output if support is needed.
 
+The updater checks that the live database has the required Funcom patches before it reports success. This check also covers updates where Funcom tests the patches in a temporary database first.
+
 **Install Game Files** downloads the dedicated-server depot and loads its container images without creating, migrating, or resetting a database. It is intended for a fresh host that will immediately restore an encrypted system backup. It refuses to run while a world server is active.
 
 ## Console Update
 
 Checks the latest public GitHub release and installs a selected release. The update helper rebuilds and replaces the Console, then the page reconnects to the new build. If reconnection does not occur, **Refresh Now** becomes available. Finished, failed, and cancelled updates replace the temporary **Updating** state so the page does not remain stuck on stale progress.
+
+Use **Reinstall Console Files** to recover from an interrupted update or reinstall the current public release. The **Patch Notes** link beside the Console Update status opens the release details.
 
 Release notes may require a Battlegroup restart when an update changes a running service such as the Autoscaler. Rebuilding the Console alone does not reload those processes; follow the update note for the version you install.
 
@@ -27,6 +31,8 @@ After updating to **v1.4.72**, restart the **Director** once from **Server Contr
 ## QA Tester Access
 
 Approved community members can authorize with Discord. The authorization broker verifies an allowed role and grants access to **Apply Pre-Release**, which installs current GitHub `main` when it is newer than the local build. **Reinstall Latest Public Release** returns the installation to the clean released codebase.
+
+The sidebar shows **QA Preview** when the installed Console is a QA build. The Updates page shows the installed version.
 
 The recognized roles are managed by the project community. Authorization is per Console and stays signed in across Console restarts while the grant is valid. Complete authorization only from a Console you trust.
 
