@@ -23,6 +23,16 @@ Check public hosting mode, map readiness, and recent **Director** and **Gateway*
 
 If an external player can connect but a player on the server's LAN times out, investigate NAT loopback and local routing. See [NAT Loopback](../getting-started/nat-loopback.md). Do not change the public IP to a LAN address on a publicly advertised server as a guess.
 
+## LAN Players Can Join but Players Outside Cannot
+
+Check your router’s **WAN IPv4** and compare it with the public IPv4 the Console detects. A WAN address in `100.64.0.0–100.127.255.255` is shared address space commonly used for carrier-grade NAT (CGNAT). A private WAN address or a router reporting DS-Lite also means you need to check whether you control an upstream router or your ISP shares its public IPv4. With ISP-managed NAT, a port forward on your home router cannot make the ISP’s address accept incoming game traffic.
+
+- **For a public server**, ask your ISP for a publicly reachable IPv4, then forward the game-facing TCP and UDP ports. A publicly routed IPv4 can be dynamic.
+- **For a private group**, use **Server Control → Mode → Local** and a VPN that gives each player a route to the LAN IPv4 the server advertises.
+- **For a public IPv4 relay**, use a host with a public IPv4 and a tunnel to the game server. Forward the TCP and UDP game ports over the tunnel and ensure return traffic takes the same path. In the game server’s `.env`, set `SERVER_IP_MODE=public`, set `SERVER_IP` to the relay’s public IPv4, and set `DUNE_START_AUTO_PUBLIC_IP_SYNC=0`. Keep **Restart On Public IP Change** off so the Console keeps advertising the relay address. Restart the Battlegroup and verify with a player outside your network.
+
+Public mode uses IPv4 for game advertisement. Publishing and joining a stock server over native IPv6 has yet to be verified. See [Networking and Ports](../getting-started/networking.md) for the game-port list.
+
 ## Nobody Can Join, or Travel Fails
 
 Check the current game version, configured UDP ranges, messaging TCP ports, map readiness, and the destination involved. Record the exact error and time. A client mismatch, authentication error, timeout, and missing travel destination are not interchangeable diagnoses.

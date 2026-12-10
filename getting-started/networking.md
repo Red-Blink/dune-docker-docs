@@ -22,6 +22,8 @@ The exact UDP assignments and Console port can be changed. Use `dune ports` to i
 
 If remote players can connect but computers on the server's local network cannot, the router may not support hairpin NAT. Follow the [Local Network NAT Loopback Alternative](nat-loopback.md) to configure a persistent Linux rule and a route on each affected Windows gaming computer.
 
+If the server works on your LAN and outside players time out, check whether your ISP uses carrier-grade NAT or DS-Lite. See [LAN Players Can Join but Players Outside Cannot](../how-to/connection-problems.md#lan-players-can-join-but-players-outside-cannot).
+
 Use `dune ping`, `dune ports`, and the Console health checks when diagnosing connectivity. For multiple Battlegroups behind one public IPv4 address, follow [Multiple Servers on One IP](../operations/multiple-servers.md).
 
 {% hint style="info" %}
