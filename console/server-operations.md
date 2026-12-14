@@ -37,9 +37,7 @@ See [Restart Queue](../technical/console/restart-queue.md) for the precise count
 
 [Server Startup](../how-to/server-startup.md) controls whether the Battlegroup automatically starts after the host boots. It is separate from starting or stopping it now.
 
-Use **Restart History** to inspect recorded restart activity and affected targets. An empty or filtered history is not proof that the Linux host never restarted; it is a record of operations captured by the Console/runtime, not a complete operating-system audit.
-
-Restart History is closed by default; select its bar to expand it. **Last Battlegroup Restart** refers to recorded Battlegroup activity, not every individual map restart.
+Open **Server Control → Restart History** to inspect recorded restart activity and affected targets. Filter the table by battlegroup, map, or service. **Last Battlegroup Restart** shows the most recent successful recorded battlegroup restart. Authorized administrators can clear the history after confirming the action.
 
 ## Disk Cleanup
 
