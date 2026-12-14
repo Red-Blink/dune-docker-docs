@@ -32,7 +32,7 @@ To move an existing Funcom Hyper-V server, follow [Migrate a Hyper-V Database](.
 
 A database backup contains game data but not the host configuration. Use **System Backups (Encrypted)** when moving or rebuilding an entire Dune Docker installation. A system backup contains a fresh database dump together with `.env`, `runtime/generated`, and `runtime/secrets`, including the Funcom token and Console credentials.
 
-Archive sizes vary with world and player data, plus the retained logs and files under `runtime/generated`. Compare database backup sizes around the same dates to see whether the growth is primarily in the database.
+Archive sizes vary with world and player data and the files under `runtime/generated`. Archived game and container diagnostics are optional. Select **Include Diagnostic Logs** for a manual System Backup or its automatic schedule when you want those logs in the archive. Console settings and the administration audit log are included with the standard backup.
 
 If **Saved Passphrase** shows **Not Saved** after upgrading from a Console older than v1.4.75, save your original passphrase again under **Backups → System Backups**. Existing encrypted backups still use the passphrase they were created with. Subsequent updates preserve the saved passphrase.
 

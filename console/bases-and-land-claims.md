@@ -11,12 +11,17 @@ The global Bases page lists all detected claims. Expand a base to work with powe
 - Inspect building-piece and placeable counts and compare held generator fuel with capacity.
 - Refill generators or water manually, or configure automatic refill.
 - Tune generator and water auto-refill thresholds and scan intervals from the Bases settings control. These policies are separate from enrolling an individual base.
+- Use **Water** to manage supported Water Towers and any **Carrier Ornithopter Water Container** parked inside its owner's claim. Vehicle cargo has a separate water level and refills.
 - Inspect storage and supported container contents. Give, Fill, and Add respect the item restrictions on specialized storage containers.
 - Manage owner, co-owner, and associate permissions.
 - Set Public, Guild, Associate, Co-Owner, or Owner access on individual doors and devices. Changes for a running map are queued until restart so the Console does not show permissions the game has not loaded.
 - Transfer an unclaimed base to the Server custodian before assigning access.
 - Open a base from its marker on the Live Map.
 - Permanently delete a base with confirmation and a safety backup.
+
+## Vehicle Water Cargo
+
+A deployed Carrier Ornithopter Water Container holds up to **3,000 L**. Its owner's nearest containing claim lists it under **Vehicle Water Cargo**. **Fill Cargo** refills it when the map can be written safely or queues the fill for the next stop or restart. **Auto-Refill Cargo** enrolls that container in the existing water auto-refill schedule. The controls require vehicle mutation permission.
 
 ## Picked-Up Bases
 

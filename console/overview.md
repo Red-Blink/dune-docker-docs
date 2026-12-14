@@ -10,6 +10,8 @@ The browser Console is organized into three groups.
 
 **Home** is the best starting point for current health, readiness, version information, server actions, and first-run status. Other pages focus on a single responsibility and show confirmations before disruptive or destructive actions.
 
+Owners and administrators can also open the experimental [Server Activity](server-activity.md) page to review transfers, Solari activity, sessions, and game flags.
+
 The header's language icon opens [Languages and Translation Corrections](languages.md); it is separate from the sidebar pages. **Requests**, **Report Issues**, and **Get Help** open external project services and are marked with an external-link icon.
 
 In v1.4.69, select the wand in the header to open **Skin & Layout Studio**. Under **Skin Presets**, filter the 66 built-in palettes or choose a preset. Use **Object & Widget Layout** to rearrange widgets, group related controls, or create a dashboard containing sections from several pages. You can save a profile, share it as JSON, or restore the standard layout. These preferences apply to your browser.

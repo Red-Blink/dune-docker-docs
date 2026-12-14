@@ -494,6 +494,7 @@ tab can offer a retry only where retrying could actually help.
 | GET | `/api/players/{playerId}/vehicles` | List the selected player's owned and shared vehicles using the same details; at most 200 rows | `playerId`, `access?` (`owner`, `coowner`, otherwise all roster ranks) |
 | GET | `/api/vehicles/{vehicleId}/permissions` | Get a vehicle's permission roster (Owner, Co-Owners, Associates) plus the detected system custodian | `vehicleId` |
 | PUT | `/api/vehicles/{vehicleId}/permissions` | Replace a vehicle's permission roster | `vehicleId`, `entries[]` (`playerId`, `rank`) |
+| PUT | `/api/vehicles/{vehicleId}/modules/{moduleId}/augments` | Update the augments on a compatible deployed power supply. Requires an offline owner, the explicit `vehicles:augment` action, and `{ confirmation: "EDIT VEHICLE AUGMENTS" }`. The Console takes a database backup and restarts the map if it was running. | `vehicleId`, `moduleId`, `augments[]`, `expectedAugments[]` (currently installed IDs), `augmentQuality?` |
 | POST | `/api/vehicles/{vehicleId}/system-custodian` | Transfer ownership to the Server or detected GM system custodian while preserving the roster; provisions Server when no custodian exists | `vehicleId` |
 | GET | `/api/vehicles/permission-candidates` | Search players eligible to be added to a vehicle roster | `q?`, `limit?` |
 | GET | `/api/vehicles/{vehicleId}/storage` | Read a vehicle's cargo hold slot by slot (read-only): capacity, per-slot item, quantity, grade, durability and augments | `vehicleId` |

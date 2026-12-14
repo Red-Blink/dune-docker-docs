@@ -26,4 +26,6 @@ The maintained reference documents every route, method, accepted parameters, res
 | Languages | Bundled dictionaries and authenticated translation suggestions |
 | Realtime Data | Agent health, filtered snapshots, and server-sent events |
 
+The read-only appearance routes report applied variants and dyes for players, vehicle parts, and base pieces. The complete [v1.4.78 endpoint reference](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.78/docs/console/API-REFERENCE.md) also covers item tiers, refining recipes, and vehicle power supply augments.
+
 Read [API Authentication and Safety](api-authentication.md) before writing a client. The source dispatcher and tests remain the final authority for behavior on a specific commit.

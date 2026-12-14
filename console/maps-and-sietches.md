@@ -13,6 +13,8 @@ The overview groups maps and their worlds and shows each row's running status, p
 
 Existing per-map settings are retained when changing unrelated maps. The Console reports the exact services affected before applying a change.
 
+Eligible maps expose **Idle Unload Delay** in their **Edit** panels. Choose a delay from 30 to 3,600 seconds, or leave the field blank to use the server default. For Polar Sink in Always On mode, this delay applies to extra worlds. The overview shows a countdown for instances eligible to unload and running counts in the map group headers.
+
 ## Polar Sink and The Facility
 
 {% hint style="warning" %}

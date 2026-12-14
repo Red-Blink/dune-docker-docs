@@ -48,6 +48,7 @@
 * [Live Map](console/live-map.md)
 * [Landsraad](console/landsraad.md)
 * [Admin Tools and Care Packages](console/admin-tools.md)
+* [Server Activity](console/server-activity.md)
 * [Backups and Restore](console/backups-and-restore.md)
 * [Database](console/database.md)
 * [Updates and QA Builds](console/updates.md)

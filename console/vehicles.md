@@ -19,6 +19,12 @@ The player-scoped **Vehicles** tab also lists vehicles stored by that character 
 - Transfer an unclaimed vehicle to the Server custodian or permanently delete a vehicle after reviewing its dependent records and confirmation.
 - Focus a vehicle from related Console pages.
 
+## Power Supply Augments
+
+Expand a deployed vehicle and open **Components** to see the augments saved on its power supply. On a compatible installed power supply, operators with the augment permission can select **Edit Augments** to add, replace, or remove them. The owner's Crafting keystones determine which slots can receive new augments, and retained augments keep their grade and rolls.
+
+The owner must be offline. The Console takes a database backup before editing. If the map is running, the operation stops and restarts that map and disconnects players there.
+
 Vehicle durability is stored across multiple game representations. The Console repairs supported comparable components and reports anything whose maximum cannot be trusted rather than claiming a false repair.
 
 {% hint style="info" %}

@@ -19,6 +19,7 @@ When Player Portal is disabled, character membership and levels are not read or 
 - Change the shared administrator password from Settings.
 - Give integrations scoped API keys rather than sharing the administrator password.
 - Create named, revocable API keys with only the Read or Read + Write namespaces an external tool needs. Keys cannot reach setup, Console settings, or raw database operations.
+- **Settings → API Keys** shows a key's latest access refusal. Review the requested action before changing the key's permissions.
 - Keep port `8088` private to trusted administrators or protect it through a secure private network/reverse proxy.
 - Never paste tokens into chat, issue reports, screenshots, or public logs.
 
