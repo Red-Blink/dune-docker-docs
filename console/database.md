@@ -8,6 +8,10 @@ The Database page provides schema/table discovery, column inspection, row previe
 
 Read-only exploration is the safest use. Destructive SQL requires explicit authorization and can bypass game invariants that the guided Console normally protects.
 
+Wait for the current SQL query to finish before starting another. Each Console process allows one SQL write at a time, including its safety backup. A second write receives HTTP 409. Wait for the first result and check the database state before retrying.
+
+When editing inventory rows, use grades from 0 to 5 only on eligible items. The Console rejects unsupported wear, increases to stored maximum durability and current values above the stored maximum. For old invalid values, use the player's **Admin** tab and select **Repair Items** under **Repair**.
+
 ## Good Practice
 
 1. Prefer a dedicated Console feature when one exists.

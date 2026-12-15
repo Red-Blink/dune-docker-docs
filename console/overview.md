@@ -22,6 +22,8 @@ Before installing, [explore the Console with sample data](../community/console-p
 
 ## Important Behavior
 
+On smaller screens, tables and dialogs adapt to the available space so row actions stay accessible. A loading indicator appears while Language or Skin Studio opens.
+
 - Buttons that change game data are audited and protected by the Console's authorization policy.
 - Some game-data changes require a player to be offline; the relevant action tells you when this is required.
 - Some map configuration changes require only Overland or affected map instances to restart. Read the confirmation text before applying.

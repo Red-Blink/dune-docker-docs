@@ -21,6 +21,8 @@ Use **Broadcasts** for server-wide and map messages. Use **Announcements** to co
 
 ## Care Packages
 
+For a manual grant, check the resolved recipient in the confirmation before sending. If you typed an ID, verify the displayed character against the roster. Correct an unmatched ID and try again.
+
 Care Packages bundle grants for manual delivery or automatic rules such as first seen. Delivery history is tied to the player's Funcom identity, not merely a character name, so deleting and recreating a character does not normally qualify the same account again.
 
 Enabling an automatic rule also enables its parent Care Package so the rule cannot appear configured while delivery is globally disabled. If every rule is turned off, the parent toggle keeps its previous state.

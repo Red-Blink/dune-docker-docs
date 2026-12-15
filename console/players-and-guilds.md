@@ -4,6 +4,8 @@ The Players page combines identity, location, progression, inventories, vehicles
 
 ## Player Views
 
+Search by character, account, actor or FLS ID. The roster also shows short FLS IDs when the server has one for that character.
+
 **Specialization** lists each track's keystones and shows which ones the character owns. **Customizations** reports the character's cosmetic unlocks. On supported builds, the Summary's **Vitals** shows the persisted Frostbite stack count.
 
 In the Player Summary, **Identity** beside **Teleport** opens the character and account identifiers. The guild badge appears for guild members. Administrators can open Teleport controls or confirm a kick for an online player from the summary.
@@ -31,6 +33,8 @@ The Halloween 2026 suit, two plague doctor masks, and swatch use the supported d
 
 ## PvP and Combat History
 
+Open a character's **Combat** tab for **Recent NPC Deaths**. The list shows when and where a recorded death occurred. These events are separate from player kills.
+
 Use **Players → PvP** for the leaderboard and recent kills, or a character's **Combat** view for their own statistics. Choose **Top 10**, **Top 20**, **Top 50**, or **All** for leaderboard rows, and independently choose how many recent kills to display.
 
 The history combines available events across the Battlegroup's Sietches and Deep Desert. It identifies the attacker and victim when the game records a usable player-death event. Downing a player alone is not counted as a confirmed death. Self-deaths are separate and do not affect PvP K/D; unavailable or already removed game events cannot be reconstructed.
@@ -39,9 +43,22 @@ The PvP view is hidden when every partition is confirmed PvE and no recorded PvP
 
 ## Repairs and Recovery
 
+Select the affected character, open **Admin** and find **Repair**. Wait until the player is fully offline before using either action.
+
+- **Repair Items** checks for grades or durability on items that cannot have them. Review the character name, items and counts, then choose **Back Up and Repair**. This affects only that character. Quantities, positions, supported grades and normal wear stay intact. A clean check needs no backup. Use **Repair Gear** for worn equipment.
+- **Repair Slot** restores the missing Spice unlock for a character who completed the Fourth Trial in the Console but still has a locked third ability slot. First check that Spice Addiction is enabled. The Console verifies the final altar and backs up before making a change. Journey progress stays intact.
+
+Ask the player to stay offline until the repair finishes. If the inventory changes or the player logs in, check the items again after logout.
+
 Targeted repair actions address known inconsistent game records without blindly resetting unrelated progression. These include faction/progression repairs, gear checks, Landsraad **Repair Quests**, and deleted-character recovery when recoverable database data still exists.
 
 Character recovery restores a locally deleted character record; it is not a cross-server transfer rollback and does not recreate data that has already been purged by the game.
+
+## Giving Items
+
+**Give Item** keeps the selected item, quantity and grade for the same player. For a large delivery, have the player store each batch before sending the next. **Add Item** queues a row and clears the form for the next item.
+
+Grades range from 0 to 5. Items such as Salvaged Metal stay at grade 0 and have no durability. The picker explains when no compatible augment is available. The Console checks the entire list against the backpack's slots and volume before starting. An online player's inventory can change during delivery. Check the results before retrying.
 
 ## Movement
 

@@ -1,6 +1,6 @@
 # Pre-Augmented Gear — API Reference
 
-**Status:** Implemented in main | **Last Updated:** July 2026
+**Status:** Implemented in main | **Last Updated:** December 2026
 
 ---
 
@@ -186,12 +186,7 @@ the `T6_Augment_` prefix:
 }
 ```
 
-The API does not derive compatibility tags from generic words such as
-`rifle`, `knife`, or `armor`. `inferredAugmentItemTags()` resolves the item's
-catalog metadata name and performs a normalized exact-name lookup in the
-catalog's `methodItems` mapping. Items without a catalog mapping cannot use
-augments through the API. The frontend also checks `itemAliases` when matching
-known template IDs.
+The API and picker check the catalog mapping and item aliases for supported augment tags. When no compatible mapping exists, the picker explains why no augments are offered.
 
 Matching: `augmentTagsMatch()` uses `.some()` — ANY matching tag pair is
 sufficient. An augment tagged `Items.Holsters.RangedWeapons` matches an item
@@ -216,6 +211,8 @@ Both flows call `ensureAugmentSlotKeystones()` and `loadAugmentRollPayloads()`.
 ---
 
 ## 7. Constraints
+
+**Give Multiple Items** checks the list before granting any item. Invalid combinations and capacity failures return HTTP 400 with empty results. A character must stay offline for augmented database grants. If the character logs in during delivery, inspect each result before retrying. A request that already started can return HTTP 207.
 
 | Constraint | Detail |
 |-----------|--------|

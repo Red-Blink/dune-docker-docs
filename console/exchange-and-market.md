@@ -12,6 +12,8 @@ The transaction history records completed market activity from the time capture 
 
 ## Market Bot
 
+The Market Bot follows the game's Exchange exclusions. Processed Ice and Solari are excluded from listings and buybacks. The item picker, saved overrides and imported CSV plans use the same rules. Review the import warning for omitted items. You can clear an existing override for an excluded item.
+
 Market Bot can reseed NPC listings from the bundled or an imported CSV plan, remove its own listings, configure category multipliers and commodity stacks, schedule reseeds, run buyback sweeps, and inspect sweep results. Market Bot writes create a labeled backup unless **Safety Backups** has been explicitly disabled with its confirmation. Keep this protection enabled unless you have a deliberate alternative backup policy. Player listings are not removed by reseeding or unseeding.
 
 Bot Items provides per-item enable, price, and listing-count overrides, plus carefully validated additions from the Console catalog. Listings use the game's categories. The bundled seed plan includes Blood and Ice items on supported servers.

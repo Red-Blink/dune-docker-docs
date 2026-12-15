@@ -12,6 +12,8 @@ The maintained reference documents every route, method, accepted parameters, res
 
 <a href="../technical/console/API-REFERENCE.md" class="button primary" data-icon="brackets-curly">Open the Complete API Reference</a>
 
+Use a signed-in Console session with player read and repair permissions to preview a character's item corrections. Send the matching preview ID only after reviewing the changes. See the [complete endpoint reference](../technical/console/API-REFERENCE.md) for the per-player repair routes, grant limits and SQL write conflicts.
+
 ## Major Resource Groups
 
 | Area | Examples |
@@ -26,6 +28,6 @@ The maintained reference documents every route, method, accepted parameters, res
 | Languages | Bundled dictionaries and authenticated translation suggestions |
 | Realtime Data | Agent health, filtered snapshots, and server-sent events |
 
-The read-only appearance routes report applied variants and dyes for players, vehicle parts, and base pieces. The complete [v1.4.78 endpoint reference](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.78/docs/console/API-REFERENCE.md) also covers item tiers, refining recipes, and vehicle power supply augments.
+The read-only appearance routes report applied variants and dyes for players, vehicle parts, and base pieces. The complete [v1.4.79 endpoint reference](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.79/docs/console/API-REFERENCE.md) also covers item tiers, refining recipes, and vehicle power supply augments.
 
 Read [API Authentication and Safety](api-authentication.md) before writing a client. The source dispatcher and tests remain the final authority for behavior on a specific commit.

@@ -109,19 +109,13 @@ base-backup tool, rejects this with `409`.
 The same overlay can put an item into a plain Storage container. Backed by
 `POST /api/bases/{baseId}/containers/{placeableId}/items` → `duneDb.addBaseContainerItem()`, body
 `{ confirmation: "ADD ITEM TO CONTAINER", itemId | itemName, quantity, quality?, augments?, augmentQuality? }`.
-The parameter surface is `giveItemToStorage`'s, so a catalog-resolved item drops straight in — except that
-`quality` is bounded 0–5 here. `giveItemToStorage` allows 0–1000000, which is an outlier: every other path
-and the whole UI treat grade as 0–5.
+Give, Fill and Add accept integer grades from 0 to 5. The Console stores grade 0 for items that cannot take a grade. When an item ID matches the catalog, the stored ID uses the catalog spelling.
 
 **Every add creates a new row. It never tops up a matching stack.** Adding 300 ScrapMetal to a container
 that already holds 500 leaves two rows, not one of 800. Add deliberately creates one new stack and clamps
 it to the catalogued per-item stack limit instead of choosing an existing row to grow.
 
-**The slot is not chooseable.** In a slot-capped inventory the row lands in the lowest free in-range slot;
-an uncapped inventory falls back to `max(position_index) + 1`. Clicking an empty grid cell is a shortcut to
-the form, not a placement target, and nothing in the UI may promise a specific slot: the empty cell's
-accessible name is "Add an item to this container", and the confirm dialog's Slot line reads "Next free
-slot". The response reports where it actually landed, which is a statement of fact rather than a promise.
+**The Console chooses the slot.** Add Item uses the highest free position in a fixed grid. An uncapped inventory uses `max(position_index) + 1`. Clicking an empty cell opens the form. Check the returned position to see where the item landed.
 
 **Capacity is refused at `count(*) >= max_item_count`.** Rows, not summed stack sizes — correct precisely
 because nothing merges, so one add always consumes exactly one slot. A `max_item_count` of 0 is treated as
@@ -130,10 +124,7 @@ path deliberately places exactly one row in one slot, an item with catalogued st
 oversized quantity **clamped to one full stack** (reported via `requested`/`clamped` and named in the
 response message) rather than split across rows the way Give/Fill splits.
 
-**Durability is left alone.** The insert calls `buildItemStats` without a durability argument, so clothing
-and weapons get the usual 100/100 fallback while ore, spice and salvage get an empty stat block — which is
-what real resource rows look like. Stamping `MaxDurability` onto a stack of ScrapMetal would invent state
-the game never wrote, and the read path would then render a durability bar for it.
+**Durability follows the game item table.** Eligible new items start with full durability. Resources and other catalog items without wear receive no invented durability fields.
 
 Ownership is re-resolved from the base id through the same CTE chain the delete uses, with the same
 `inventory_types` allowlist, `is_hologram = false` and `max_item_count >= 0` filters — so a generator's fuel
@@ -347,7 +338,7 @@ closes the other, and the strip is keyed to an existing occupied slot so it coul
 anyway. Both are cleared when the overlay is closed or a different container is opened.
 
 The panel itself: a header (title, live "N / M slots used" count), a permanent note stating the two
-contracts the backend enforces ("appends to the next free slot… never topped up"), the catalog picker, then
+contracts the backend enforces ("uses the highest free slot in a fixed grid… never topped up"), the catalog picker, then
 a controls row of Quantity, Grade, and — only for an item category that can carry them — Augments plus its
 own Aug. Grade, all sized to match (the shared `AugmentDropdown` component ships its own slightly different
 padding/border/background by default, overridden here to line up; a native `<select>` also renders a couple
@@ -530,20 +521,9 @@ only to this Base Inventory tab's Give/Give Multiple actions** — the older, se
 tab's own "Give Item" action (`storageGiveItemRoute`) is unaffected and still accepts any catalog item,
 unchanged.
 
-**Give Multiple is one transaction, capped at 50 distinct items.** Every check `giveItemToBaseContainer`
-performs (slot cap, volume cap, high-end position selection) is repeated fresh for each item in the batch,
-so item 3 correctly sees the slots/volume/positions items 1 and 2 already consumed within the same call.
+**Give Multiple accepts up to 50 entries.** The Console locks the inventory, checks each entry against the container rules and checks the complete request against slot, volume and row limits before inserting anything. Each successful result grants the requested quantity. An invalid or oversized batch returns HTTP 400 and leaves the inventory unchanged.
 
-**Corrected 2026-08-19** (code-review follow-up, issue #347): this used to say each check was re-queried
-against the database after every single item's insert. `giveMultipleItemsToBaseContainer` now fetches the
-container's current slot count, volume total, and occupied position-index set **once**, up front, and tracks
-all three in memory as the batch inserts rows, instead of re-querying per item — the same round-trip
-reduction the bulk-delete functions above already had (`finishDeletingLockedItems`), applied here to bulk
-give. This is safe under the same guarantee bulk-delete already relies on: `resolveOwnedStorageContainer`'s
-`for update of inv` lock is held for the whole transaction, and every other mutation path in this file takes
-that same lock before touching `dune.items`, so nothing else can insert/delete rows in this inventory between
-the initial read and the batch's own inserts. Round-trips drop from ~3-4 per item (~150-300 for a 50-item
-batch) to ~4 total plus one insert per item (~54 for the same batch).
+**Specialized storage.** The Mineral Vault accepts its listed items and the 14 additional metal resources covered by the game's metal tag. Give and Fill require a built Storage container linked to its base, or a vehicle when using the Storage routes. Unbuilt placeables and unrelated actors are refused.
 
 ### Give fills from the high end of a container; Fill does not (and cannot)
 
@@ -600,14 +580,7 @@ which the standalone Storage tab renders directly. Fill-to-capacity reports `cla
 container is still the same hard rejection as before. Volume itself is still a hard rejection in the one
 case clamping cannot help: truly zero room left, where even 1 unit does not fit.
 
-**Slot placement (post-review fix):** Give keeps claiming the highest free in-range slots per row (the
-2026-08-19 collision mitigation). Fill, player Give, and the single-row Add Item action — which previously
-used `max(position_index) + 1` — now claim the **lowest free in-range** slots for a slot-capped inventory
-from a one-time occupied-set read (the same pigeonhole-guarded pattern Give Multiple's
-`claimPositionIndex` uses), because after any high-end Give, `max + 1` starts **at** `max_item_count` and
-would write outside the engine's slot grid. Give also claims from the same one-time occupied-set read now
-(replacing its per-row `generate_series` re-query — one round trip per operation instead of two per stack
-row under the inventory lock). Uncapped inventories keep `max + 1`, which cannot go out of range.
+**Slot placement.** Give and Add take the highest free in-range slots in bounded inventories. Fill and player Give work from the low end. Uncapped inventories use the next position after the highest occupied slot.
 
 **Curating `stackSize` values:** every value added to `admin-items.json` must have a **stated, verified
 source**, preferably an independent, external reference (see below) rather than another in-repo system's
@@ -649,20 +622,7 @@ on volume, not just stack size: those 19 raw-resource values, several with non-r
 (0.08, 0.4, …), matched the external source exactly. All 70 were bulk-corrected; real values range from 0.1
 (most components, a 10x understatement at the old 1.0) up to 5 (large fuel canisters).
 
-**Give Multiple's batch-clamping design is deliberately left-to-right, not best-effort.** Once one item in
-the batch does not fully fit (clamped, or reduced all the way to zero), the batch **stops there** —
-`giveMultipleItemsToBaseContainer` does not skip ahead to try whether a later, smaller item in the same batch
-might have had room. This is a design choice for predictability, not a limitation: an operator reading a
-per-item breakdown top-to-bottom should be able to reason about "gave everything up to X, then stopped,"
-rather than "gave some subset of the batch in an order that does not match what was typed." Like the
-single-item functions, **the batch never throws just because it hit a capacity limit** — it returns
-`ok: true` with `results: [...]`, one entry per requested item, each carrying `requested`/`given`/`clamped`/
-`attempted`/`reason`. An item never reached because an earlier one already stopped the batch is still
-present in `results`, with `attempted: false`, so the response always accounts for every requested item,
-not just the ones that got a row inserted. This is a real backend contract change from an earlier version,
-which threw on hitting a cap and relied on the transaction rolling back to prove no partial inserts
-happened — the current version has no rollback to reason about, because a capacity limit is no longer an
-error condition, and the response's `results` array is the accounting instead.
+**A rejected batch writes nothing.** Correct the first failing entry and retry the complete list. The quantity adjustments described for individual Give and Fill requests do not apply to Give Multiple.
 
 **Fill offers two distinct actions, not one quantity field with a hidden meaning.** "Fill Amount" sends the
 operator's typed quantity (clamped as above if it does not fully fit). "Fill to Capacity" sends the

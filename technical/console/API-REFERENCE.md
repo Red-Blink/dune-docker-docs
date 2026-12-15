@@ -1,6 +1,6 @@
 # Dune: Awakening Console API Reference
 
-**Status:** Current | **Last Updated:** November 2026
+**Status:** Current | **Last Updated:** December 2026
 
 Complete reference for all HTTP API endpoints in the Dune Docker Console. All endpoints require authentication unless otherwise noted — either a browser session (session cookie + CSRF token) or a scoped API key sent as `Authorization: Bearer <key>`. See [api-keys.md](api-keys.md) for how key scopes are granted and what they can never reach. For the database these endpoints read and write — the encryption view layer, the notify channels that decide whether a write reaches a running map server, and the capability probes that make an endpoint report a feature as unsupported rather than fail — see [DATABASE.md](../architecture/DATABASE.md).
 
@@ -207,6 +207,10 @@ them.
 
 ## Players
 
+**Inventory changes.** Grant grades must be integers from 0 to 5. A grant ignores an unsupported grade and stores 0. The inventory editor refuses a new unsupported grade or durability value. Inventory rows expose `takes_grade` and `takes_durability`. A null value indicates an unknown rule. Items crafted above 100 retain their stored durability limit.
+
+**Player grants.** The Console checks total slot and volume demand before delivery. A nonpositive limit disables that limit. For online players, capacity can change between the check and delivery. Check the response before retrying.
+
 ### Listing & Search
 
 | Method | Route | Description | Parameters |
@@ -248,7 +252,7 @@ Player rows include `total_playtime_seconds`. The console samples `player_state.
 | Method | Route | Description | Parameters |
 |--------|-------|-------------|------------|
 | POST | `/api/players/{playerId}/give-item` | Give item by name | `itemName`, `quantity`, `durability?`, `quality?`, `grade?`, `augments?`, `augmentQuality?` |
-| POST | `/api/players/{playerId}/give-items` | Give multiple items | `items[]` (array), `historyScope?`, `historyFriendly?` |
+| POST | `/api/players/{playerId}/give-items` | Give multiple items | `items[]` (1-25 entries, each as give-item or give-item-id), `historyScope?` (`admin-tools` records Admin Tools history), `historyFriendly?` (history label). Without `items` the legacy bundle grant runs, taking `template?` (only `scout-ornithopter-mk6`). A capacity refusal returns 400 with an empty results array. An invalid entry also identifies its index. Database-only sets roll back together. Live command failures can return 207 with individual results |
 | POST | `/api/players/{playerId}/give-item-id` | Give item by template ID | `itemId`, `quantity`, `durability?`, `quality?`, `grade?`, `augments?`, `augmentQuality?` |
 | POST | `/api/players/{playerId}/add-xp` | Add XP | `amount` (number) |
 | POST | `/api/players/{playerId}/set-skill-points` | Set skill points | `points` (number) |
@@ -313,6 +317,9 @@ filter returns all roster relationships.
 | Method | Route | Description | Parameters |
 |--------|-------|-------------|------------|
 | POST | `/api/players/{playerId}/repair-gear` | Repair all equipment | `confirmation` |
+| GET | `/api/players/{playerId}/repair-items` | Preview unsupported grades and durability for this offline character. Returns `previewId`, item names and counts. Requires a signed-in Console session with `players:repair` and player read access. |
+| POST | `/api/players/{playerId}/repair-items` | Send the matching `previewId` and `confirmation` set to `REPAIR ITEMS`. Requires a Console session with `players:repair`. Creates a safety backup before changes, rechecks the offline player and inventory, and updates only this character in one transaction. A clean scan requires no backup. |
+| POST | `/api/players/{playerId}/repair-third-ability-slot` | Check the offline character's Fourth Trial altar and restore only a missing Spice unlock. Requires `players:repair`. Backs up before writing. Returns `backupCreated` and `result.repairCount` (0 or 1). | `confirmation: "REPAIR THIRD ABILITY SLOT"` |
 | POST | `/api/players/{playerId}/repair-vehicle-decay` | Repair vehicle decay | `thresholdPercent`, `confirmation` |
 | POST | `/api/players/{playerId}/refuel-vehicle` | Refuel vehicle | `vehicleId`, `confirmation` |
 | POST | `/api/players/{playerId}/augment-item` | Apply augments to item | `itemId`, `augments[]`, `augmentQuality`, `confirmation` |
@@ -357,8 +364,8 @@ filter returns all roster relationships.
 | POST | `/api/bases/{baseId}/auto-refill` | Enable/disable auto-refill for a base | `baseId`, `enabled` |
 | GET | `/api/bases/auto-refill/settings` | Get the threshold and scan interval for both auto-refill subsystems, with the source (`console`/`env`/`default`), reset value, and range of each | None |
 | POST | `/api/bases/auto-refill/settings` | Save auto-refill thresholds/intervals. A number sets, `null` resets to the env/default layer, an omitted key is unchanged. Rate limited; requires `bases:write-config`, not `bases:mutate` | `thresholdPercent?`, `windtrapThresholdPercent?`, `intervalHours?`, `waterThresholdPercent?`, `waterIntervalHours?` |
-| GET | `/api/bases/{baseId}/water` | Get a base's water storage containers (count, volume, fill %; blood volume/fill for Blood Purifiers) | `baseId` |
-| POST | `/api/bases/{baseId}/refill-water` | Refill all base water storage (queued instead if the map isn't safely writable right now). Water only -- blood is never touched | `baseId` |
+| GET | `/api/bases/{baseId}/water` | Get built water holders. Unknown types return stored water, `capacityKnown: false` and capacity 0. Both Ice Refinery variants have 5,000 mL capacity and are read-only | `baseId` |
+| POST | `/api/bases/{baseId}/refill-water` | Refill eligible built water storage, queued if the map is busy. Skips holograms, refineries and unknown holders. Leaves blood unchanged | `baseId` |
 | GET | `/api/bases/pending-water-refills` | List queued water refills, grouped by restart target | None |
 | DELETE | `/api/bases/{baseId}/queued-water-refill` | Cancel a base's queued water refill | `baseId` |
 | GET | `/api/bases/auto-refill-water` | Get per-base water auto-refill enrollment state | None |
@@ -366,7 +373,10 @@ filter returns all roster relationships.
 | GET | `/api/bases/{baseId}/inventory` | Get a base's stored items, rolled up by item template and by container (storage, refining, crafting, other). Merged per template, not per slot | `baseId` |
 | GET | `/api/bases/{baseId}/containers/{placeableId}` | Get one container's inventories and their individual slots (item id, slot number, quantity, quality, durability, applied augments with their own per-augment quality), plus `deleteSafety` and `addSafety`. Answers `found: false` when that container is not at the base | `baseId`, `placeableId` |
 | DELETE | `/api/bases/{baseId}/containers/{placeableId}/items/{itemId}` | Delete an item from a plain Storage container, or part of its stack with `count`. Refused unless the owning map is verifiably and safely stopped; Crafting and Refining contents are read-only. Requires `{ confirmation: "DELETE ITEM" }` | `baseId`, `placeableId`, `itemId`, `count?` |
-| POST | `/api/bases/{baseId}/containers/{placeableId}/items` | Add a new item to a plain Storage container. Always creates a new row at the next free slot — never merges into an existing stack, and the slot cannot be chosen. Refused unless the owning map is verifiably and safely stopped; Crafting and Refining contents are read-only. Requires `{ confirmation: "ADD ITEM TO CONTAINER" }` | `baseId`, `placeableId`, `itemId`\|`itemName`, `quantity`, `quality?`, `augments?`, `augmentQuality?` |
+| POST | `/api/bases/{baseId}/containers/{placeableId}/items` | Add a new item to a plain Storage container. Creates a separate row at the highest free position in a fixed grid. The caller cannot choose a slot. Refused unless the owning map is verifiably and safely stopped. Crafting and Refining contents are read-only. Requires `{ confirmation: "ADD ITEM TO CONTAINER" }`. The six type-restricted 1.6.0 containers (Schematic Archive, Mineral Vault, Sand Silo, Salvage Locker, Medical Storage Bin, Ammunition Chest) skip an item that is not on their allowed list (`runtime/data/typed-container-rules.json`): nothing is written for it, and it is named in `skippedNotAccepted` (`[{ templateId, name, reason }]`). Tags are resolved to catalog item ids in that file. An item id outside the item catalog is allowed on a container that lists a tag (fail open). | `baseId`, `placeableId`, `itemId`\|`itemName`, `quantity?` (1-1000000, default 1, clamped to the item's stack limit), `quality?` (0-5, default 0), `augments?`, `augmentQuality?`, `confirmation: "ADD ITEM TO CONTAINER"` |
+| POST | `/api/bases/{baseId}/containers/{placeableId}/give-item` | Add one item to a plain Storage container. Catalog restricted to raw_resource, refined_resource and component items. Does not need a stopped map. The six type-restricted 1.6.0 containers (Schematic Archive, Mineral Vault, Sand Silo, Salvage Locker, Medical Storage Bin, Ammunition Chest) skip an item that is not on their allowed list (`runtime/data/typed-container-rules.json`): nothing is written for it, and it is named in `skippedNotAccepted` (`[{ templateId, name, reason }]`). Tags are resolved to catalog item ids in that file. An item id outside the item catalog is allowed on a container that lists a tag (fail open). | `itemName`\|`itemId`, `quantity?` (1), `quality?`, `augments?`, `augmentQuality?`, `confirmation: "GIVE ITEM TO STORAGE"` |
+| POST | `/api/bases/{baseId}/containers/{placeableId}/give-items` | Give 1–50 entries in one transaction. A disallowed item or insufficient slots, volume or remaining stack rows (1,000 total) returns HTTP 400 identifying the first failing entry. Nothing is written. Success gives every entry in full. Older versions could partially deliver or return `skippedNotAccepted`. | `items[]` (each as give-item), `confirmation: "GIVE ITEMS TO STORAGE"` |
+| POST | `/api/bases/{baseId}/containers/{placeableId}/fill-item` | Fill a container with one item. `quantity: 0` fills to capacity. Clamped by free slots, volume and per-item stack size. The six type-restricted 1.6.0 containers (Schematic Archive, Mineral Vault, Sand Silo, Salvage Locker, Medical Storage Bin, Ammunition Chest) skip an item that is not on their allowed list (`runtime/data/typed-container-rules.json`): nothing is written for it, and it is named in `skippedNotAccepted` (`[{ templateId, name, reason }]`). Tags are resolved to catalog item ids in that file. An item id outside the item catalog is allowed on a container that lists a tag (fail open). | same fields as give-item, `confirmation: "FILL ITEM TO STORAGE"` |
 | GET | `/api/bases/{baseId}/permissions` | Get a base's permission roster (Owner, Co-Owners, Associates) | `baseId` |
 | POST | `/api/bases/{baseId}/system-custodian` | Transfer ownership to the Server or detected GM system custodian while preserving the roster; provisions Server when no custodian exists | `baseId` |
 | PUT | `/api/bases/{baseId}/permissions` | Replace a base's permission roster | `baseId`, `entries[]` (`playerId`, `rank`) |
@@ -449,7 +459,7 @@ route) is refused unless `baseRefillTarget` can verify that the owning map is
 safely stopped — an unknown state fails closed, and the route repeats the
 check immediately before the write. It needs `bases:add-item`, not
 `bases:mutate`. The add never merges into an existing stack and always
-appends to `max(position_index) + 1`; the caller cannot pick a slot.
+uses the highest free slot in a bounded inventory. An uncapped inventory uses `max(position_index) + 1`.
 
 `DELETE …/containers/{placeableId}/items/{itemId}` (and the bulk
 `DELETE …/items` / `DELETE …/all-items` routes), plus
@@ -476,12 +486,14 @@ tab can offer a retry only where retrying could actually help.
 
 ### Storage
 
+Give and Fill verify a built, owned Storage container linked to a base or a vehicle. A refused target receives no items.
+
 | Method | Route | Description | Parameters |
 |--------|-------|-------------|------------|
 | GET | `/api/storage` | List all storage containers | None |
 | GET | `/api/storage/{storageId}` | Get storage details | `storageId` |
 | GET | `/api/storage/{storageId}/items` | Get storage inventory | `storageId` |
-| POST | `/api/storage/{storageId}/give-item` | Add item to storage | `itemName`, `quantity`, `confirmation: "GIVE ITEM TO STORAGE"` |
+| POST | `/api/storage/{storageId}/give-item` | Add item to storage. The six type-restricted 1.6.0 containers (Schematic Archive, Mineral Vault, Sand Silo, Salvage Locker, Medical Storage Bin, Ammunition Chest) skip an item that is not on their allowed list (`runtime/data/typed-container-rules.json`): nothing is written for it, and it is named in `skippedNotAccepted` (`[{ templateId, name, reason }]`). Tags are resolved to catalog item ids in that file. An item id outside the item catalog is allowed on a container that lists a tag (fail open). | `itemName`\|`itemId`, `quantity?` (1-1000000, default 1), `quality?`, `augments?`, `augmentQuality?`, `confirmation: "GIVE ITEM TO STORAGE"` |
 | GET | `/api/storage/{storageId}/export` | Export storage as JSON | `storageId` |
 
 ---
@@ -877,10 +889,12 @@ coordinate conversion.
 | GET | `/api/database/tables/{schema}/{table}/count` | Get row count | `schema`, `table`, `filter?` |
 | PATCH | `/api/database/tables/{schema}/{table}/row` | Update table row | `rowId`, `values` (object) |
 | GET | `/api/database/search` | Search database | `q` or `term` (query param) |
-| POST | `/api/database/query` | Execute SQL query | `query` (read or write) — see note below |
+| POST | `/api/database/query` | Run a query. Returns `409` if another write is in progress in this Console process. | `query` (read or write) — see note below |
 | POST | `/api/database/export` | Export query results | `query` (read-only SELECT/WITH/SHOW/EXPLAIN) |
 | POST | `/api/database/password` | Change database password | `password` |
 | GET | `/api/database/table/{table}` | Preview table | `table`, `limit?`, `offset?` |
+
+Only one SQL write can run in each Console process, including its pre-write backup. A second simultaneous write receives HTTP 409.
 
 **`/api/database/query` authorizes on the SQL, not just the route.** The route
 resolves to `database:query`, which covers read-only SQL (`SELECT`, `WITH`,
@@ -962,6 +976,8 @@ checked.
 ---
 
 ## Care Package System
+
+Manual grants resolve the supplied player ID against the roster. Verify the resolved character before confirming.
 
 Automatic scans return skipped-player results without adding routine skips to grant history. When history reaches 8 MiB, background maintenance compacts it to the latest 500 non-skip records within a 4 MiB budget. Existing oversized files are streamed rather than loaded into memory in full. Older display records are removed, not rotated into additional archives.
 

@@ -124,6 +124,8 @@ and configured bot owner ids are classified as **Market Bot** while native
 
 ## Market Bot
 
+The runtime Exchange exclusion list combines game item tags with Console restrictions for Processed Ice and Solari. Seeding, buybacks, the catalog picker, saved overrides and CSV plans apply the same exclusions. Check import warnings before saving a plan. An existing excluded override can be removed. See the [release data guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.79/docs/console/market-seed-coverage.md) for regeneration and coverage checks.
+
 The Bot button beside the filter gear opens the console-managed **Market Bot**
 (ported from [jeffstokes72/eda-exchange-bot](https://github.com/jeffstokes72/eda-exchange-bot),
 which itself ports Easy Dune Admin's exchange seeder — the same engine the EDA

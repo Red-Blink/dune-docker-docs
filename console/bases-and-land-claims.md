@@ -19,6 +19,14 @@ The global Bases page lists all detected claims. Expand a base to work with powe
 - Open a base from its marker on the Live Map.
 - Permanently delete a base with confirmation and a safety backup.
 
+## Storage and Water
+
+**Give Multiple Items** checks the entire list before changing the container. If any entry breaks a container rule or exceeds the available slots or volume, nothing is added. Correct the named entry or reduce the quantity and submit the list again.
+
+**Add Item** still requires the owning map to be stopped. It creates a separate stack in the highest free slot of a fixed grid. Mineral Vaults now accept the additional metal resources listed by the game.
+
+**Water** displays liters and excludes unbuilt devices. Ice Refineries show their 5 L capacity. A holder with an unknown capacity shows only its current volume. Neither is a refill target.
+
 ## Vehicle Water Cargo
 
 A deployed Carrier Ornithopter Water Container holds up to **3,000 L**. Its owner's nearest containing claim lists it under **Vehicle Water Cargo**. **Fill Cargo** refills it when the map can be written safely or queues the fill for the next stop or restart. **Auto-Refill Cargo** enrolls that container in the existing water auto-refill schedule. The controls require vehicle mutation permission.
