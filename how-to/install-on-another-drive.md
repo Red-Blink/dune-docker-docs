@@ -22,6 +22,20 @@ curl -fsSL https://raw.githubusercontent.com/Red-Blink/dune-awakening-selfhost-d
 
 Run this as your normal sudo-capable user. Do not use a disk device as `DUNE_INSTALL_DIR`, and do not overwrite an existing installation with the bootstrap installer.
 
+## If the Console shows the wrong drive
+
+From the project folder you intended to use, run these checks as your usual Linux user.
+
+```bash
+pwd -P
+df -h .
+./runtime/scripts/dune doctor
+```
+
+Compare the filesystem size with **Drive** in the Console. For example, a checkout under your home directory can be on the root filesystem while `/srv` is on a larger disk.
+
+A **Possible mixed installation** warning identifies conflicting paths. Check the running Console’s project mount, the installed `dune` command and scheduled services against the intended folder. Doctor leaves both folders in place. Confirm which installation owns the current configuration, game data and backups before changing paths or removing a copy.
+
 ## Project Files and Docker Storage Are Different
 
 Moving the project directory does not automatically move Docker's images, layers, and volumes. Docker's storage location is shown by the command above. Both locations need free space.

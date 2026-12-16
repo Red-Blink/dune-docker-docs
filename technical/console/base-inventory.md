@@ -424,13 +424,7 @@ action-specific affordance renders beneath it:
   the shared fields instead of its own dedicated ones.
 - **Fill mode** shows "Fill Amount" and "Fill to Capacity" — Fill's capacity sentinel (below) is unchanged.
 
-**Switching modes resets the quantity field to that mode's own default (`1` for Give, `100` for Fill), but
-persists the selected item.** Any item valid in one mode is valid in the other (both filter to the same
-`FILLABLE_GROUPS`), so there is nothing to gain by clearing the selection on a mode switch — it previously
-forced an operator who glanced at Fill and switched back to Give to re-search the same item. The quantity
-field still resets on every switch (a half-typed Give quantity must never be silently submitted as a Fill
-quantity, or vice versa), and a queued Give batch is **not** cleared by switching to Fill and back — an
-operator should be able to check Fill without losing in-progress batch work.
+**Switching modes keeps the selected item.** Both pickers offer the same items for the selected container. Switching to Give resets the quantity to 1. Switching to Fill resets it to 100. You can switch back to Give without losing a queued batch.
 
 **Below the toggle sits one lightly-bordered mode-hint group and, below that, one bordered warning
 banner** — never more than two notice elements at once, in either mode. The mode-hint group
@@ -458,10 +452,7 @@ performs — it is not a second, separate click target, and it does not change `
 field is left exactly as the operator last set it. Resolved against the real, already-loaded catalog (the
 same `loadFullCatalog()` cache `ItemCatalogCombobox` itself uses, exported specifically for this) rather
 than fabricated from the slot's own name/`templateId` alone, so the populated selection carries the item's
-real `group`/`image` fields. Silently a no-op — the click still performs its existing delete-selection
-behavior regardless — for an item that is not in `FILLABLE_GROUPS` (e.g. a weapon or schematic sitting in
-a container some other way) or is not present in the loaded catalog at all; the combobox could never have
-accepted that item either. **Corrected 2026-08-19** to also account for the visibility toggle above: if
+real `group`/`image` fields. Clicking an item the destination cannot accept, or one missing from the catalog, leaves the picker unchanged. Delete selection still works. **Corrected 2026-08-19** to also account for the visibility toggle above: if
 Give/Fill is currently hidden, a click on an otherwise-eligible item reveals it through the same
 confirm-and-warn dialog the toggle itself uses, with that item already pre-filled once the operator
 confirms — the click is not a silent bypass of the toggle's own confirmation, and a decline leaves both the
@@ -507,19 +498,11 @@ a Fill action. Any operator or future contributor reading the previous
 wording would reasonably believe the Storage tab supports Fill; it
 does not.
 
-**Both Give and Fill are restricted to raw resources, refined resources, and components only.**
-`baseContainerGiveItemRoute`/`baseContainerGiveItemsRoute`/`baseContainerFillItemRoute` all resolve items
-through `resolveFillableCatalogItem()`, requiring the item's `group` to be `raw_resource`,
-`refined_resource`, or `component` (`FILLABLE_GROUPS` in `adminCatalog.js`). The Give and Fill comboboxes'
-client-side filter (`ItemCatalogCombobox`'s `filterGroups` prop) matches this exactly, so the picker never
-even offers an item the server would reject; the server independently re-enforces it rather than trusting
-the client to have filtered correctly. An earlier version let Give accept any catalog item at all via the
-unrestricted `resolveCatalogItem()` — found via a real catalog item, "Robe of the Sisterhood" (clothing),
-appearing in the Give combobox — and was narrowed to match Fill's existing restriction, since container
-Give/Give Multiple was never meant to hand out weapons, clothing, or schematics. **This restriction applies
-only to this Base Inventory tab's Give/Give Multiple actions** — the older, separate, standalone Storage
-tab's own "Give Item" action (`storageGiveItemRoute`) is unaffected and still accepts any catalog item,
-unchanged.
+**Give, Give Multiple and Fill use the destination’s rules.** Ordinary containers accept raw resources, refined resources and components with a known positive unit volume through these actions. Ordinary Add Item retains its wider catalog and requires a stopped map.
+
+For specialized storage, the inventory response includes `acceptedItemIds`. All three pickers show only catalog items the selected container accepts. A Schematic Archive can take eligible schematics, for example. An empty list leaves the picker empty. A value of `null` indicates ordinary storage rules. The server checks the destination again inside the transaction.
+
+Containers with a volume cap refuse items without a known volume. Fill to Capacity needs a known stack size or a positive unit volume. If a specialized list explicitly names an item missing from the catalog, only its matching uncapped container can accept it, one unit per request entry.
 
 **Give Multiple accepts up to 50 entries.** The Console locks the inventory, checks each entry against the container rules and checks the complete request against slot, volume and row limits before inserting anything. Each successful result grants the requested quantity. An invalid or oversized batch returns HTTP 400 and leaves the inventory unchanged.
 
@@ -674,9 +657,7 @@ catalog, and did not filter anything as the operator typed — typing was just r
 server on submit. Search and the results list are name-only: the catalog id (e.g. `"Oil"` for the in-game
 "Fuel Cell") is a backend concept the operator never needs to see or type, and Give/Fill both submit the
 selected item's real `itemId` under the hood regardless. Give and Fill share one combobox instance (see
-"Give and Fill share one item picker..." above), filtered to `FILLABLE_GROUPS` client-side in both modes,
-matching the server's own `resolveFillableCatalogItem()` check, so the picker never even offers an item the
-server would reject.
+"Give and Fill share one item picker..." above). Search occupies a full row above the quantity and actions. The results reflect the selected container's rules.
 
 ## Why Give/Fill do not require a stopped map
 

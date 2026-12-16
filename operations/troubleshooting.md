@@ -16,6 +16,10 @@ dune ps
 
 ## Common Checks
 
+### Drive shows a different disk size
+
+Open the intended project folder and run `./runtime/scripts/dune doctor`. A **Possible mixed installation** warning means some tools or services point to different project folders. [Compare the installation paths and filesystems](../how-to/install-on-another-drive.md) before making changes.
+
 ### Players cannot see or join the server
 
 Confirm Gateway/Director readiness, the public address, firewall/NAT rules, UDP port range, and Funcom token status. Test from an external network.

@@ -18,6 +18,8 @@ The **Water Discipline** tab in **Research** groups the Blood and Ice entries by
 
 Under **Admin → Building Sets**, mission reward placeables include **Mural: Call to Adventure**. For manual Journey completion, review the rewards shown before confirming. The Console grants known unlocks. XP, Solaris, and inventory items are excluded. Unverified game builds require confirmation.
 
+In the Journey Browser, **Complete** reports how many recipes were granted and how many remain locked. **Contract Reset** clears completion while preserving learned skills, including skills shared with other contracts. A reset keeps existing rewards and cannot recreate a consumed contract item.
+
 - Character and account identity, online state, map/Sietch, and actual character level.
 - Inventory, crafting/research/building unlocks, and specialization progress.
 - Skill and attribute ranks resolved from the game's cumulative point-cost ladders, including current multi-rank Patch 1.5 abilities.
@@ -28,6 +30,8 @@ Under **Admin → Building Sets**, mission reward placeables include **Mural: Ca
 Inventory item IDs remain on one line. The information button beside an item name shows its template ID and supports hover, keyboard focus, and touch. Building Sets and Customizations use compact rows with separate Name, Item ID, requirement, and status columns; hover over a shortened Item ID to read the full value. Green **Available** means the entry is available for the action shown, not that every cosmetic is already owned.
 
 The player's Bases and Vehicles tabs initially show owned assets. Use **Permission** to include co-owned or other shared assets; this filter changes the list, not the administrator's authorization.
+
+In **Customizations**, select **December 2026** to inspect ten view-only cosmetics. Search by name, item ID, platform or collection. Examples include Manta Scout Ornithopter, Manta Universal Swatch and Final Courtesy. **Grant All Sets** skips this collection. **Unknown** means the Console could not check the character library or mapping.
 
 The Halloween 2026 suit, two plague doctor masks, and swatch use the supported direct customization unlock flow and require the player fully offline. Other cosmetic entries can have inventory-token or entitlement requirements. Follow the per-entry result instead of treating a request as proof of ownership.
 

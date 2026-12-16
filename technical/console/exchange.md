@@ -124,7 +124,7 @@ and configured bot owner ids are classified as **Market Bot** while native
 
 ## Market Bot
 
-The runtime Exchange exclusion list combines game item tags with Console restrictions for Processed Ice and Solari. Seeding, buybacks, the catalog picker, saved overrides and CSV plans apply the same exclusions. Check import warnings before saving a plan. An existing excluded override can be removed. See the [release data guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.79/docs/console/market-seed-coverage.md) for regeneration and coverage checks.
+The runtime Exchange exclusion list combines game item tags with Console restrictions for Processed Ice and Solari. Seeding, buybacks, the catalog picker, saved overrides and CSV plans apply the same exclusions. Check import warnings before saving a plan. An existing excluded override can be removed. See the [release data guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.80/docs/console/market-seed-coverage.md) for regeneration and coverage checks.
 
 The Bot button beside the filter gear opens the console-managed **Market Bot**
 (ported from [jeffstokes72/eda-exchange-bot](https://github.com/jeffstokes72/eda-exchange-bot),
@@ -287,9 +287,9 @@ tabs (Garments, Utility, Augmentations, Misc) already match their intended
 folder families; ranged weapons were corrected separately. A reseed is
 required for already-listed NPC orders to pick up the new masks.
 
-### Native vendor prices on 1.6.0.1
+### Native vendor prices
 
-On game server builds 2196818 and 2201293, buyback uses a per-unit ceiling one Solari below the lowest reference vendor price for the listing's exact item and grade. It applies after the configured buyback basis, including when the market price for a different grade provides the fallback. The reference uses explicit Solari purchase offers from Steam build 27097626. Build 2201293 carries that reference forward under the assumption that those offers are unchanged. Other game builds use the configured buyback basis.
+On game server builds 2196818, 2201293 and 2205802, buyback uses a per-unit ceiling one Solari below the lowest reference vendor price for the listing's exact item and grade. It applies after the configured buyback basis, including when the market price for a different grade provides the fallback. The reference uses explicit Solari purchase offers from Steam build 27097626. Build 2201293 carries that reference forward under the assumption that those offers are unchanged. On build 2205802 (1.6.05.0), all 305 reference prices matched Steam client build 27415414. Two additional grade-zero mural patents have a vendor price of 10,000 Solari each and a buyback ceiling of 9,999 Solari in custom plans. Neither is in the default listings. Other game builds use the configured buyback basis.
 
 The bundled seed plan skips 33 Polar Cap schematics with offers exclusively in Processed Ice or House Scrip. Custom plans can include them with explicit Solari prices when the Polar Cap content pack is enabled.
 

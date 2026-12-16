@@ -24,6 +24,10 @@ To receive restart and update notifications in Discord or another service, confi
 
 Checking for updates alone does not install them. A busy server can delay installation according to the wait policy. On v1.4.69, **Disable before, restore after the update** opts into the older Tank management workflow. From v1.4.70, automatic updates use the same Tank compatibility check as manual updates. A compatible update keeps Tanks enabled. An unverified update pauses before shutdown. [Regis Tanks](regis-tanks.md)
 
+During the automatic update countdown, the updater waits up to 30 seconds between player count checks. It skips the remaining warnings as soon as a check confirms zero players. The initial update announcement can still appear.
+
+If a count check fails, the player count is unknown. The countdown keeps its original deadline. If you configured the updater to wait for an empty server, an unknown count delays the start until a check confirms zero players or the maximum wait expires.
+
 Automatic Console updating is optional; checking for game updates does not by itself enable it.
 
 ## If a Schedule Does Not Run

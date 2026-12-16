@@ -20,7 +20,9 @@ Bot Items provides per-item enable, price, and listing-count overrides, plus car
 
 The bundled Polar Cap plan includes Thermo-cap, Potent Thermo-cap, and Thermal Stabilizer. Some schematics are sold by the game's vendors for Processed Ice or House Scrip. For the supported schematics, enable Polar Cap content and set your own Solari prices in **Bot Items**. Run **Reseed → Run Reseed Now** to refresh existing bot listings after updating.
 
-On game versions 1.6.0.1 and 1.6.0.2, all buyback pricing modes stay below the lowest reference Solari vendor price for the same item and grade when a reference exists. Version 1.6.0.2 carries forward the verified 1.6.0.1 prices, assuming those purchase offers are unchanged. You still control what the bot charges for its listings.
+On game versions 1.6.0.1, 1.6.0.2 and 1.6.05.0, all buyback pricing modes stay below the lowest reference Solari vendor price for the same item and grade when a reference exists. Version 1.6.0.2 carries forward the verified 1.6.0.1 prices, assuming those purchase offers are unchanged. You still control what the bot charges for its listings.
+
+On 1.6.05.0, the two additional grade-zero mural patents have a vendor price of 10,000 Solari each. If you add either patent to a custom plan, buyback is capped at 9,999 Solari. Default listings are unchanged.
 
 **Download CSV** and **Save as New Plan** include the selected plan's item price, quantity, enabled settings, and custom additions. The bot skips disabled grades during buyback.
 

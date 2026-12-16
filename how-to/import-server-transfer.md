@@ -18,4 +18,4 @@ As of v1.4.76, self-hosted operators can set the source form defaults in `.env` 
 4. Select **Start Dry Run**. Review imported rows, conflicts, and skipped items before choosing **Run Import**.
 5. Let the Console take its safety backup and finish the import. Restart affected map servers if you placed bases in the world. Players can deploy imported base backups in game.
 
-Guild membership, Landsraad state, and exchange history stay with the source server. The [technical guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.79/docs/console/server-transfer.md) covers AMP ports, connection options, sync categories, and transfer limits.
+Guild membership, Landsraad state, and exchange history stay with the source server. The [technical guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.80/docs/console/server-transfer.md) covers AMP ports, connection options, sync categories, and transfer limits.

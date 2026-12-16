@@ -16,6 +16,8 @@ The updater checks that the live database has the required Funcom patches before
 
 **Install Game Files** downloads the dedicated-server depot and loads its container images without creating, migrating, or resetting a database. It is intended for a fresh host that will immediately restore an encrypted system backup. It refuses to run while a world server is active.
 
+After a scheduled or command-line update, the Console checks the installed build again so an old update notice can clear. If the notice persists, compare the installed and available builds before starting another update.
+
 ## Console Update
 
 Checks the latest public GitHub release and installs a selected release. The update helper rebuilds and replaces the Console, then the page reconnects to the new build. If reconnection does not occur, **Refresh Now** becomes available. Finished, failed, and cancelled updates replace the temporary **Updating** state so the page does not remain stuck on stale progress.
@@ -27,6 +29,15 @@ Release notes may require a Battlegroup restart when an update changes a running
 For v1.4.71, [restart the Battlegroup once](maps-and-sietches.md#polar-sink-and-the-facility) after installing both the Console release and the Blood and Ice Game Update so the new maps can register.
 
 After updating to **v1.4.72**, restart the **Director** once from **Server Control** to load the updated dungeon and instance settings. Schedule this during a quiet period and wait for the Battlegroup to return to **Ready**.
+
+### If a Console update fails
+
+Open **Update Details**. The percentage identifies the last stage reached. For example, **62%** means the update reached the installation stage. Several failures can happen at this stage.
+
+1. Read the last completed step and the suggested check. If you see a storage or permission warning, resolve it before retrying.
+2. Use **Copy Details** to share the stage, available events and log path with support. This summary excludes the raw build log and helper container ID.
+3. For more context, inspect `runtime/generated/web-self-update.log` in the installation folder on the server. Redact credentials and private details from any excerpts.
+4. If **Retry Console Update** is available, select it once you have addressed the cause.
 
 ## QA Tester Access
 
