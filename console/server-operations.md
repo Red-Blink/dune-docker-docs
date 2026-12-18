@@ -14,6 +14,12 @@ In **Server Control → Manage → Server Settings**, switching between **Local*
 
 From v1.4.70, **Save Settings** names the current restart step. You can navigate elsewhere in the Console and return to Server Control to see progress or the final result. Wait for readiness before inviting players to reconnect.
 
+## Private Network
+
+Under **Manage**, Local mode defaults to **Automatic**. Choose a specific LAN or VPN address if players need a different address from the one the game advertises.
+
+Open **Private Network** to set up Tailscale on the machine running Dune, including a Linux VM. Sign in, check the connection, then use **Apply and Restart** when players can disconnect. Share the game server device with your friends and check that a player outside your LAN can join. For removal, switch the game back to Automatic first. HTTP users can finish device removal in Tailscale. HTTPS users can optionally remove the verified device from the Console. See the [Tailscale setup and removal guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.81/docs/console/private-network.md).
+
 ## Logs
 
 The Logs page streams allowlisted service logs. Game and infrastructure logs are stored in UTC by design. Enable **Show in Local Time** to convert recognized timestamps for display without changing the original log text.

@@ -30,6 +30,18 @@ For v1.4.71, [restart the Battlegroup once](maps-and-sietches.md#polar-sink-and-
 
 After updating to **v1.4.72**, restart the **Director** once from **Server Control** to load the updated dungeon and instance settings. Schedule this during a quiet period and wait for the Battlegroup to return to **Ready**.
 
+### Upgrading from v1.4.80
+
+Use the normal Console updater. Existing installations can keep their database, passwords and API keys. Built-in backup schedules continue to run.
+
+Before upgrading, identify external jobs that copy archives or import backups. After upgrading, follow [Backup access and off-host copies](backups-and-restore.md#backup-access-and-off-host-copies). Test a real download before retiring a shared key.
+
+Review custom settings files that use shell commands or variable expansion. Replace them with literal values in supported assignments. Send one statement per read-only SQL, export or add-on request. Send writes through the authorized write operation.
+
+Changing the Console password signs out browser sessions. API keys stay active unless you choose **Revoke All API Keys**. If you revoke them, update each integration. Repeated sign-in failures can briefly delay another attempt. Correct saved credentials before retrying.
+
+Read-only map access masks the game join password, and the Console redacts sensitive log entries. If a previously shared log or download may contain the password, rotate it and send the replacement privately. Generate fresh Discord confirmation codes for pending links. Established links keep working.
+
 ### If a Console update fails
 
 Open **Update Details**. The percentage identifies the last stage reached. For example, **62%** means the update reached the installation stage. Several failures can happen at this stage.

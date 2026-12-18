@@ -31,7 +31,7 @@ Inventory item IDs remain on one line. The information button beside an item nam
 
 The player's Bases and Vehicles tabs initially show owned assets. Use **Permission** to include co-owned or other shared assets; this filter changes the list, not the administrator's authorization.
 
-In **Customizations**, select **December 2026** to inspect ten view-only cosmetics. Search by name, item ID, platform or collection. Examples include Manta Scout Ornithopter, Manta Universal Swatch and Final Courtesy. **Grant All Sets** skips this collection. **Unknown** means the Console could not check the character library or mapping.
+In **Customizations → December 2026**, supported worlds can grant 38 tokens individually, by set or through **Grant All Sets**. Check the exact item ID for similarly named variants. Older worlds and worlds with an incomplete mapping show the collection as view-only. Token delivery cannot grant account or DLC entitlements. **Unknown** means the Console could not check the character library or mapping.
 
 The Halloween 2026 suit, two plague doctor masks, and swatch use the supported direct customization unlock flow and require the player fully offline. Other cosmetic entries can have inventory-token or entitlement requirements. Follow the per-entry result instead of treating a request as proof of ownership.
 
@@ -63,6 +63,8 @@ Character recovery restores a locally deleted character record; it is not a cros
 **Give Item** keeps the selected item, quantity and grade for the same player. For a large delivery, have the player store each batch before sending the next. **Add Item** queues a row and clears the form for the next item.
 
 Grades range from 0 to 5. Items such as Salvaged Metal stay at grade 0 and have no durability. The picker explains when no compatible augment is available. The Console checks the entire list against the backpack's slots and volume before starting. An online player's inventory can change during delivery. Check the results before retrying.
+
+Care Packages and add-on item grants check free backpack slots and volume and account for pending deliveries. Live delivery verification checks the receiving character’s active backpack. If the world has not confirmed delivery, check the character’s backpack before retrying.
 
 ## Movement
 

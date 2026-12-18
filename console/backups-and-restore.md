@@ -9,6 +9,14 @@ The Backups page manages full PostgreSQL backups and clearly labels why each bac
 | Restore Safety Backup | Created before a risky repair/editor action so that change can be reversed. |
 | Market Bot Backup | Created before Market Bot mutates exchange data. |
 
+## Backup access and off-host copies
+
+For an external copy job, open **Settings → API & Integrations → API Keys → Create Key → Backups → Custom**. Select **Download Database Backup** (`backups:download-database`) for game database archives, or the separate `backups:download-system` action for encrypted system archives. Include the list or create actions the job uses. Broad Backups Read or Read+Write keys can still list archives. Verify a real download using the new key, then retire the old one after checking its other consumers.
+
+Review delegated Console roles separately. Database downloads require backup read access and the explicit database download grant. Admin or wildcard access alone is insufficient, and existing denials still apply.
+
+Use a signed-in Console owner account for database and system imports or restores. API keys cannot perform these operations. Confirm database restores and leave room for a safety copy of the populated database. If the safety copy fails, correct the problem before retrying.
+
 ## Restore Identity
 
 If a backup's Battlegroup ID differs from the current deployment, choose deliberately:

@@ -4,6 +4,8 @@ The Maps page controls how each game map is hosted and displays the effective Si
 
 The overview groups maps and their worlds and shows each row's running status, player count, and memory. Review staged mode changes before saving. Select **Memory & Startup** for shared memory protection and startup settings.
 
+The Overview expands groups with running maps and collapses idle groups by default. The group header shows the running count, for example **2 Running**.
+
 ## Map Modes
 
 - **Dynamic** starts and stops a map according to demand.
@@ -69,7 +71,11 @@ Patch 1.5 introduced the connected story maps **Arrakeen Spaceport & Zanovar** (
 
 ## Deep Desert Layouts
 
-Choose one, two, or three Deep Desert instances. In a mixed layout:
+Choose one, two, or three Deep Desert instances. For **Single**, open **Deep Desert → Edit → Deep Desert Layout**, choose PvE or PvP and select **Save Role**. Review the restart prompt to choose when to apply it to the running map.
+
+Shifting Sands and the Deep Desert database wipe are separate settings. Disabling the wipe does not establish a protected sector boundary. Coriolis warnings, storm damage and Shifting Sands use the dedicated server’s native controls.
+
+In a mixed layout:
 
 - The first instance keeps its existing PvE/PvP role.
 - The second receives the opposite role.

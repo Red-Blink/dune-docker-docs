@@ -58,7 +58,14 @@ The token must be loaded by the bot from `DUNE_BOT_API_TOKEN_FILE` and validated
 
 ## Required Actor Context
 
-Every bot request must include a Discord actor context object.
+The Console authorizes requests using the identity and role IDs supplied by the
+authenticated bot. It does not independently verify membership with Discord.
+The bot must verify the interaction, check that the guild is authorized for this
+Console and derive `actor.userId` and `actor.roleIds` from Discord's member data.
+Never accept these fields from command arguments or pass through a client-supplied
+actor object. Reject requests if the bot cannot establish the required identity.
+
+Include an `actor` object on each route that requires one.
 
 ```json
 {

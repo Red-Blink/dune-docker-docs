@@ -23,7 +23,7 @@ The global Bases page lists all detected claims. Expand a base to work with powe
 
 Open **Bases**, expand a base and select **Inventory**. Select a container before searching for an item. **Give** and **Fill** keep the selected item when you switch modes. Check the quantity again after switching.
 
-- In ordinary storage, **Give** and **Fill** accept raw resources, refined resources and components. **Add Item** has a wider catalog.
+- In ordinary storage, **Add Item**, **Give** and **Fill** use the eligible catalog. Each action still respects the destination’s slot and volume limits.
 - In specialized storage, all three pickers follow the destination’s item list. For example, a Schematic Archive offers its accepted schematics. A Mineral Vault offers its accepted minerals and metals.
 
 **Give Multiple Items** checks the entire list before changing the container. If any entry breaks a container rule or exceeds the available slots or volume, nothing is added. Correct the named entry or reduce the quantity and submit the list again.

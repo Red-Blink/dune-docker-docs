@@ -10,7 +10,9 @@ Browse the dashboard, Server Control, players and inventories, guilds, bases, ve
 
 The preview uses fictional sample data. Some values and details are simplified or not fully populated, and its displayed version identifies the interface being demonstrated. It is not a live community server, and it does not connect to your installation.
 
-The preview follows **v1.4.80**. Search **Players** for the fictional FLS ID `C0FFEE79`. Open Aster Vale and select **Customizations → December 2026** to inspect ten view-only cosmetics. Search for **Manta** to see the matching items. Open Aster Vale's **Combat** tab to see an example NPC death. Expand Dawnspire Outpost under **Bases** and open **Water** to see an Ice Refinery, a holder with unknown capacity and vehicle water cargo. See the [v1.4.80 release notes](https://github.com/Red-Blink/dune-awakening-selfhost-docker/releases/tag/v1.4.80).
+Open **Server Control → Private Network** to see a fictional connected Tailscale server. The preview cannot sign in, connect a device or change a game server.
+
+The preview follows **v1.4.81**. Search **Players** for the fictional FLS ID `C0FFEE79`. Open Aster Vale and select **Customizations → December 2026** to browse 38 cosmetic tokens with grants disabled in the public preview. Search for **Manta** to see the matching items. Open Aster Vale's **Combat** tab to see an example NPC death. Expand Dawnspire Outpost under **Bases** and open **Water** to see an Ice Refinery, a holder with unknown capacity and vehicle water cargo. See the [v1.4.80 release notes](https://github.com/Red-Blink/dune-awakening-selfhost-docker/releases/tag/v1.4.80).
 
 Server management actions are disabled. You cannot restart services, change a real player's inventory, initialize a database, install an addon, upload a backup, or submit a real translation correction from the preview. An enabled-looking control is not permission to carry out an operation against a real server.
 
