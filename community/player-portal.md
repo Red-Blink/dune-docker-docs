@@ -1,6 +1,6 @@
 # Player Portal and Privacy
 
-The optional Player Portal lets a server owner offer private, Steam-linked character information through DuneDocker.app without exposing the Console itself.
+The optional Player Portal lets a server owner offer private, Steam-linked character information through [DuneDocker.app](https://dunedocker.app/) without exposing the Console itself. Open [Dashboard → My Characters](https://dunedocker.app/dashboard.html#characters), then sign in with the Steam account you use to play. The Dashboard lists your characters on servers whose administrators have enabled Player Portal. Select a character to open its server-specific Player Portal. Discord membership is optional for this feature.
 
 Depending on enabled features, a player can see character and Sietch information, server-scoped market/buyback status, a private Live Map view limited to data the server publishes for that authenticated player, and other private portal views supported by the current release.
 

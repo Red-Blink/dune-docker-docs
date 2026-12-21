@@ -603,11 +603,13 @@ read.
 | Method | Route | Description | Parameters |
 |--------|-------|-------------|------------|
 | GET | `/api/exchange/items` | List active CHOAM exchange sell orders aggregated by item + grade (paginated): lowest price, total stock, listing count | `q?`, `page?`, `pageSize?`, `sortColumn?`, `sortDirection?`, `owner?`, `category?` |
+| GET | `/api/exchange/board` | Market Board rows: one per item with its grades, player and bot prices, and the choices for the filters (paginated) | `q?`, `templateId?`, `page?`, `pageSize?`, `sortColumn?` (`display_name`\|`lowest_price`\|`delta`\|`total_stock`\|`listing_count`), `sortDirection?`, `view?` (`all`\|`player`\|`bot`\|`below`), `category?`, `tier?` (`0` includes items without a tier), `quality?` |
 | GET | `/api/exchange/listings` | List the individual sell orders for one item, each with a resolved seller | `templateId`, `quality?`, `owner?` |
 | GET | `/api/exchange/stats` | Aggregate totals (total, bot, player listings; unique items) | None |
-| GET | `/api/exchange/transactions` | Paginated completed-order activity captured from this Console release forward, plus filtered event/unit/value totals | `q?`, `page?`, `pageSize?`, `hours?` (`0`\|`24`\|`168`\|`720`\|`2160`), `party?` (`all`\|`player`\|`bot`\|`npc`), `exchangeId?` |
+| GET | `/api/exchange/transactions` | Paginated completed-order activity captured from this Console release forward, plus filtered event/unit/value totals | `q?`, `page?`, `pageSize?`, `hours?` (`0`\|`24`\|`168`\|`720`\|`2160`), `party?` (`all`\|`player`\|`bot`\|`npc`), `exchangeId?`, `templateId?`, `ownerId?`, `quality?`, `since?`, `until?` (ISO times within `hours`), `export?=1` (one bounded snapshot of up to 10,000 filtered rows; normal paging remains capped at 200 rows) |
+| GET | `/api/exchange/transactions/overview` | Sales over time, the previous period, the five best-selling items, and party counts for the same filters | `q?`, `hours?`, `party?`, `exchangeId?`, `templateId?`, `ownerId?`, `since?`, `until?`, `timeZone?` (IANA name, default `UTC`) |
 | GET | `/api/exchange/config` | Read the console-local bot/blacklist filter config | None |
-| POST | `/api/exchange/config` | Save the bot/blacklist filter config (audited, rate-limited) | body: `includeNpcBroker`, `botOwnerIds[]`, `blacklistedOwnerIds[]` |
+| POST | `/api/exchange/config` | Save the bot/blacklist filter config (audited, rate-limited) | body: `includeNpcBroker?` (default true), `botOwnerIds?[]`, `blacklistedOwnerIds?[]` (numeric id strings, max 1000 each; an omitted list is saved as empty) |
 
 The board endpoints are read-only over the game's own exchange rows (the game
 writes them; the console never mutates them). `GET /api/exchange/items` reports `capabilities.exchange`; it
@@ -627,14 +629,22 @@ exact catalog category; the response also returns `categories` — the distinct
 categories present in the current owner scope (computed before the category/search
 filters, so the list is stable for populating a dropdown). The response mirrors the
 paginated-list convention (`rows`, `totalCount` filtered, `totalItems` unfiltered).
-Because `display_name`/`category`/`tier` come from the local `admin-items.json`
-catalog rather than the database, search and sort run in the service after
+The exchange `tier` is read from a leading `T6_`-style prefix of the template id (`null` when there is none); it is not
+the game's own tier that `/api/admin/items/catalog` can carry. Because `display_name` and `category` come from the local
+`admin-items.json` catalog rather than the database, search and sort run in the service after
 enrichment (a short-TTL cache of the enriched aggregate keeps interactive paging
 cheap).
 
+`GET /api/exchange/board` folds the same orders into one row per item. `delta` is the
+lowest player price relative to the bot price (`-0.2` = 20% below the bot) and never
+compares different grades; `delta_quality` names the grade it belongs to. `counts` holds
+the number of items in each `view` for the current filters. `categories`, `tiers`, and
+`qualities` list every choice with its item count, independent of the active filters.
+Unlike `/items`, `tier` is the catalog's own tier, with the id prefix as fallback.
+
 `GET /api/exchange/listings` requires `templateId`; `quality` and `owner` are
 optional. Each row carries `owner_type` (`player`|`bot`) and a resolved `owner_name`
-(via `actors.owner_account_id → player_state.character_name`, falling back to the
+(`owner_id` is the id used by the filter config; the name comes via `actors.owner_account_id → player_state.character_name`, falling back to the
 actor class; NPC/broker orders show the in-game broker), plus `price`, `stock`, and
 `quality`.
 
@@ -644,6 +654,11 @@ new fulfilled rows and positive `stack_size` update deltas without changing the
 game row; ordinary recorder errors are handled inside the trigger. Quantities,
 prices, values, and ids that originate as PostgreSQL `bigint` are returned as
 decimal strings. `capabilities.exchangeHistory` reports schema support.
+
+`GET /api/exchange/transactions/overview` returns `buckets` per hour (`hours=24`), day,
+week, or month in `timeZone`, including empty ones. `since` and `until` of a bucket can be
+passed back to the list to show its sales; in the overview they narrow only `topItems`.
+`previous` is null until recording covers the whole period before the current one.
 
 `POST /api/exchange/config` is the only user-triggered write in the board surface
 and persists **only** the console-local `runtime/generated/exchange-config.json`
@@ -661,19 +676,20 @@ blacklist behaves.
 | GET | `/api/exchange/market/buyback/log` | Stored Buyback Sweep Log batches (purchased and skipped listings with reasons). Batches older than 5 days are omitted; the scheduler deletes them from disk at most hourly. | None |
 | POST | `/api/exchange/market/buyback/log` | Read-only dry-run classify of player sell listings (eligible first, then skip reasons; capped at 1000 stored rows with leftovers reserved); appends a log batch (no backup taken). Rate-limited. | body: same optional overrides as the probe |
 | POST | `/api/exchange/market/buyback/log/clear` | Clear stored Buyback Sweep Log batches. Requires `exchange:market-write`. Rate-limited. | None |
-| POST | `/api/exchange/market/buyback/schedule` | Save the buyback schedule (audited, rate-limited) | body: `enabled`, `intervalMinutes`, `exchangeId`, `priceMultiplier`, `augmentMultiplier`, `rankedArmorMultiplier`, `rankedWeaponMultiplier`, `buybackPercent`, `buybackPriceBasis`, `maxBuys` |
-| POST | `/api/exchange/market/seed/schedule` | Save the market reseed schedule (audited, rate-limited) | body: `enabled`, `intervalMinutes`, `exchangeId`, `priceMultiplier`, `augmentMultiplier`, `rankedArmorMultiplier`, `rankedWeaponMultiplier`, `augmentPricing` (`discounted`\|`original`), `commodityStacks` (object of templateId → 1–20 listing counts for allowlisted commodities) |
+| POST | `/api/exchange/market/buyback/schedule` | Save the buyback schedule (audited, rate-limited) | body (all optional, merged over the saved schedule; may be wrapped as `{ schedule: {...} }`): `enabled?`, `intervalMinutes?` (10-1440, default 30), `exchangeId?` (required before `enabled: true`), `priceMultiplier?` (integer 1-100, default 5), `augmentMultiplier?`, `rankedArmorMultiplier?`, `rankedWeaponMultiplier?` (1-5), `buybackPercent?` (integer 1-500, default 60), `buybackPriceBasis?` (`seeded`\|`average`\|`lowest`, default `seeded`), `maxBuys?` (integer 1-5000, default 500) |
+| POST | `/api/exchange/market/seed/schedule` | Save the market reseed schedule (audited, rate-limited) | body (all optional, merged over the saved schedule; may be wrapped as `{ schedule: {...} }`): `enabled?`, `intervalMinutes?` (10-1440, default 15), `exchangeId?` (required before `enabled: true`), `priceMultiplier?` (integer 1-100, default 5), `augmentMultiplier?`, `rankedArmorMultiplier?`, `rankedWeaponMultiplier?` (1-5), `augmentPricing?` (`discounted`\|`original`, default `discounted`), `commodityStacks?` (object of templateId → integer 1-20 for allowlisted commodities; unknown ids ignored) |
 | POST | `/api/exchange/market/buyback/run` | Run a buyback sweep now with the saved schedule (probe → backup → sweep) | None |
 | POST | `/api/exchange/market/seed/run` | Run a market reseed now with the saved schedule (backup → clear bot listings → seed) | None |
 | POST | `/api/exchange/market/seed/clear` | Remove the bot's NPC listings from one exchange without reseeding (probe → backup → clear; no backup when the bot has none). Player listings and pending seller payments are never touched. Requires `exchange:market-write`. Rate-limited. | body: `exchangeId?` (defaults to the saved seed schedule's exchange) |
-| POST | `/api/exchange/market/settings` | Save bot-wide Market Bot settings. `safetyBackups: false` skips the pre-write backup for buyback, reseed, and clear runs (scheduled and manual) and requires `confirmation: "DISABLE MARKET BOT BACKUPS"`; re-enabling needs no phrase. Current settings are returned as `settings` by `GET /api/exchange/market`. Requires `exchange:market-write`. Audited, rate-limited. | body: `safetyBackups` (boolean), `confirmation?` |
-| GET | `/api/exchange/market/plans/csv` | Download the selected (or active) seed plan as CSV | query: `planId?` |
+| POST | `/api/exchange/market/settings` | Save bot-wide Market Bot settings. `safetyBackups: false` skips the pre-write backup for buyback, reseed, and clear runs (scheduled and manual) and requires `confirmation: "DISABLE MARKET BOT BACKUPS"`; re-enabling needs no phrase. `contentPacks` lists the optional content packs to include (default none). `vendorOnlyBuyback: true` lets buyback take vendor-only Polar Cap schematics whose rows are switched on (default off). Current settings are returned as `settings` by `GET /api/exchange/market`, which also lists the packs as `contentPacks` (`id`, `label`, `items`, `enabled`). Requires `exchange:market-write`. Audited, rate-limited. | body: `safetyBackups?` (boolean; omitted keeps the current value), `contentPacks?` (array of known pack ids, currently `1.6.0`; replaces the list, omitted keeps it), `vendorOnlyBuyback?` (boolean; omitted keeps the current value), `confirmation?` (`DISABLE MARKET BOT BACKUPS`, required only when turning backups off) |
+| GET | `/api/exchange/market/plans/csv` | Download the selected (or active) seed plan as CSV, with the Items editor's price/listings/enabled edits and added items applied (`enabled` column) | query: `planId?` |
 | POST | `/api/exchange/market/plans/csv` | Upload a UTF-8 CSV as the current seeding list: creates or replaces a named custom plan and makes it active. Only the documented seed-plan columns (names and numbers) are accepted; extra columns, SQL/JSON/HTML, formulas, and non-numeric cells are rejected. The bundled plan is never overwritten. Requires `exchange:market-write`. Rate-limited. | multipart: `file` (`.csv`), `name?` (friendly name; required when creating a plan), `planId?` (existing custom plan to replace) |
 | POST | `/api/exchange/market/plans/active` | Set the active seed plan used by reseed and buyback | body: `planId` (`bundled` or a custom plan id) |
 | POST | `/api/exchange/market/plans/name` | Rename a custom seed plan | body: `planId`, `name` |
-| GET | `/api/exchange/market/items` | Merged, display-ready bot item catalog (bundled plan rows + admin-added new items), annotated with `overridden`/`isNew`/`unsafe` per row | None |
+| POST | `/api/exchange/market/plans/save-as` | Save a plan (including `bundled`) plus the Items editor's edits as a new named custom plan. Does not change the active plan. Rejects a name already in use. Requires `exchange:market-write`. Rate-limited. | body: `planId`, `name` |
+| GET | `/api/exchange/market/items` | Merged, display-ready bot item catalog (bundled plan rows + admin-added new items), annotated with `overridden`/`isNew`/`unsafe`/`content`/`vendorOnly` per row, the plan's own values (`planPrice`, `planListings`, `planEnabled`), `inGamePrice` (what the next reseed would ask), `priceFactor` (in-game price per unit of `price`; null when the price follows the item's schematic), and `playerPrice` (lowest live player price or null), plus `contentPacks` and an editor `revision` | None |
 | GET | `/api/exchange/market/items/catalog` | Item picker for "add item": `admin-items.json` filtered to allowed categories and unsafe-id-free | query: `q?`, `category?` |
-| POST | `/api/exchange/market/items` | Save per-item overrides/new items/removals in one batch (audited, rate-limited). Requires `exchange:market-write`. | body: `overrides?` (object of templateId → `{enabled?, price?, listings?}`), `newItems?` (object of templateId → `{name?, price, listings, enabled?, qualityLevel?, stackSize?}`), `removedNewItems?` (array of templateId) |
+| POST | `/api/exchange/market/items` | Save per-item overrides/new items/removals in one batch (audited, rate-limited). Requires `exchange:market-write`. | body: `overrides?` (object of templateId → qualityLevel `0`-`5` → `{enabled?, price? (1-999999999), listings? (integer 1-99)}`; an empty patch removes the override), `newItems?` (object of templateId → `{name?, price (1-999999999), listings (integer 1-99), enabled?, qualityLevel? (0-5), stackSize?}`; ids already in the bundled plan are rejected), `removedNewItems?` (array of templateId), `revision?` (from the catalog response; stale revisions return HTTP 409 without saving) |
 
 The three category multipliers (`augmentMultiplier`, `rankedArmorMultiplier`,
 `rankedWeaponMultiplier`) accept 1–5 (up to two decimals, default 1 = no change)
@@ -702,9 +718,9 @@ present in `runtime/data/admin-items.json` (never free text); `buildings`,
 [exchange.md](exchange.md#bot-items-catalog-overrides) for the full behavior.
 
 Unlike the board above, these routes **do write the game database** through the
-native Market Bot engine (`addonJobs.js` / `addonSeedJob.js`). Reads, the probe, and
-dry-run log refresh require `exchange:market`; schedule saves, run-now, and log
-clear require `exchange:market-write` (the admin tier's `exchange:*` covers both).
+native Market Bot engine (`addonJobs.js` / `addonSeedJob.js`). Reads and the probe
+require `exchange:market`; the dry-run log refresh, schedule saves, run-now, and
+log clear require `exchange:market-write` (the admin tier's `exchange:*` covers both).
 Schedules saved here are marked `source: "console"`, run unattended inside the
 console API process, and do not require an addon; the seed plan is the **active**
 named plan (the bundled `runtime/data/market-seed-plan.json` until the operator
@@ -1143,7 +1159,7 @@ real denial from a typo.
 
 ## API Keys
 
-API keys are named, revocable bearer credentials. Review [item creation and vehicle spawning permissions](api-keys.md#who-can-create-items-and-vehicles) before granting Read+Write on Players or Bases.
+API keys are named, revocable access keys Review [item creation and vehicle spawning permissions](api-keys.md#who-can-create-items-and-vehicles) before granting Read+Write on Players or Bases.
 
 | Method | Route | Description | Parameters |
 |--------|-------|-------------|------------|
@@ -1292,7 +1308,7 @@ Poll status with `GET /api/setup/tasks/{id}` or stream with `GET /api/setup/task
 
 ### Discord Adapter Auth
 - The Console trusts the Discord user and roles supplied by the token holder. Keep this credential on the bot backend and follow the [actor verification requirements](../integrations/discord-control-bot/api-adapter-contract.md#required-actor-context).
-- Uses bearer token: `Authorization: Bearer <DUNE_DISCORD_ADAPTER_TOKEN>`
+- Send the configured adapter value in the header `Authorization: Bearer <DUNE_DISCORD_ADAPTER_TOKEN>`.
 - The Console checks `DUNE_DISCORD_ADAPTER_TOKEN` first, then the token file specified by `DUNE_DISCORD_ADAPTER_TOKEN_FILE` or `DUNE_BOT_API_TOKEN_FILE`. The [stock Compose setup](../integrations/discord-integration/README.md) forwards the direct token and `DUNE_BOT_API_TOKEN_FILE`.
 - Enforces role-based capabilities per actor; game-data writes are disabled, and the only writes are `players/link`, `players/link/verify`, `players/unlink` (adapter-local) and `broadcast` (needs `DUNE_DISCORD_WRITES_ENABLED`, not forwarded by the stock compose file)
 

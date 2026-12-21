@@ -1,6 +1,6 @@
 # Public Server Directory
 
-[DuneDocker.app](https://dunedocker.app/) helps players discover community servers and lets owners present live, useful information about their Battlegroup.
+The [Community Server Directory](https://dunedocker.app/servers.html) helps players discover community servers and lets owners present live, useful information about their Battlegroup.
 
 ## Listing Features
 
@@ -10,7 +10,7 @@
 - Modifier values grouped by Global, each Sietch, and each Deep Desert instance.
 - Character-level badges for Steam-linked users when that server enables Player Portal data.
 
-Claim the listing from Console **Settings** to verify ownership and manage its public profile. Local/LAN-only servers are not listed.
+Claim the listing from Console **Settings** to verify ownership. Sign in with a Discord account that belongs to the Dune Awakening Docker community. From the website, open **Dashboard → My Servers** to [manage your listings](https://dunedocker.app/dashboard.html#servers). Local/LAN-only servers are not listed publicly.
 
 ## Choosing Visible Modifiers
 
@@ -29,7 +29,7 @@ Opening this optional range is not required for listing or joining a server. If 
 On the directory, **My Characters** keeps the full server list visible but moves servers containing the signed-in user's characters to the top. The LVL column shows a highlighted level badge where a matching character exists and `-` otherwise.
 
 {% hint style="info" %}
-The top ten require an online server with at least seven accumulated days of public listing. The score gives 50% weight to playable uptime over 30 days, 20% to playable uptime over seven days, and up to 30% to average player activity over seven days. Activity earns its full weight after a full week of public tracking in that window.
+The Home page displays the **Top 5 Community Servers** from the public ranking. To qualify, a server must be online and have at least seven accumulated days of public listing. The score gives 50% weight to playable uptime over 30 days, 20% to playable uptime over seven days, and up to 30% to average player activity over seven days. Activity earns its full weight after a full week of public tracking in that window.
 {% endhint %}
 
 ## Public Gameplay and Transfer Information

@@ -13,7 +13,7 @@ Use the lifecycle filters to distinguish spawned, backed-up, travelling, and **S
 The player-scoped **Vehicles** tab also lists vehicles stored by that character alongside their live vehicles.
 
 - Review individual modules and their recorded current/maximum durability.
-- Open a fitted storage module's cargo hold, inspect capacity and item details, and delete selected cargo with the required safeguards.
+- Open a fitted storage module's cargo hold, inspect capacity and item details, and delete selected cargo with the required safeguards. From v1.4.82, **Storage Give** and **Fill** select the vehicle's actual cargo inventory. If the cargo hold cannot be identified or is ambiguous, the operation stops before writing. Ownership, capacity and item restrictions continue to apply.
 - Repair modules below the chosen durability threshold.
 - Manage Owner, Co-Owner, and Associate access.
 - Transfer an unclaimed vehicle to the Server custodian or permanently delete a vehicle after reviewing its dependent records and confirmation.

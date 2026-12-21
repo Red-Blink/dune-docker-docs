@@ -9,4 +9,6 @@ You can keep the Console available without automatically starting the game serve
 
 After the Linux host boots, the Console can start, but you start the Battlegroup manually when you want to play. Turn the switch back on when you want automatic startup again.
 
+v1.4.82 improves startup settings preparation and introduces optional parallel startup controls for capable hosts. Defaults keep core startup sequential and map startup concurrency at one. Advanced operators can use the documented `DUNE_PARALLEL_CORE_MAP_STARTUP`, `DUNE_ALWAYS_ON_STARTUP_PARALLELISM` and always-on reconcile settings in the installation environment. The shared startup pool limits concurrency according to CPU and available memory. Keep defaults on constrained hosts and verify readiness after a change.
+
 Do not change Docker restart policies or disable the orchestrator as a substitute. Those changes can conflict with the installation's managed lifecycle. Scheduled restarts and automatic updates are separate controls; review [Automation](automation.md) as well if you want no scheduled activity.

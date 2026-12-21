@@ -18,7 +18,7 @@ From v1.4.70, **Save Settings** names the current restart step. You can navigate
 
 Under **Manage**, Local mode defaults to **Automatic**. Choose a specific LAN or VPN address if players need a different address from the one the game advertises.
 
-Open **Private Network** to set up Tailscale on the machine running Dune, including a Linux VM. Sign in, check the connection, then use **Apply and Restart** when players can disconnect. Share the game server device with your friends and check that a player outside your LAN can join. For removal, switch the game back to Automatic first. HTTP users can finish device removal in Tailscale. HTTPS users can optionally remove the verified device from the Console. See the [Tailscale setup and removal guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.81/docs/console/private-network.md).
+Open **Private Network** to set up Tailscale on the machine running Dune, including a Linux VM. Sign in, check the connection, then use **Apply and Restart** when players can disconnect. Share the game server device with your friends and check that a player outside your LAN can join. For removal, switch the game back to Automatic first. HTTP users can finish device removal in Tailscale. HTTPS users can optionally remove the verified device from the Console. See the [Tailscale setup and removal guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.82/docs/console/private-network.md).
 
 ## Logs
 

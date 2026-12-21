@@ -32,8 +32,12 @@ Dune Docker is an unofficial community project. It is not affiliated with, endor
 ## Project Links
 
 - [Try the Console — Take the Controls](https://try.dunedocker.app/)
-- [Official Website and Server Directory](https://dunedocker.app/)
-- [Dune Docker Base Builder](https://blueprints.dunedocker.app/)
+- [Dune Awakening Docker Website](https://dunedocker.app/)
+- [Community Server Directory](https://dunedocker.app/servers.html)
+- [Blueprint Gallery](https://blueprints.dunedocker.app/#gallery)
+- [Blueprint Studio](https://blueprints.dunedocker.app/studio)
+- [Community Dashboard & Player Portal](https://dunedocker.app/dashboard.html)
+- [Privacy Policy](https://blueprints.dunedocker.app/privacy) · [Terms of Service](https://blueprints.dunedocker.app/terms)
 - [Main GitHub Repository](https://github.com/Red-Blink/dune-awakening-selfhost-docker)
 - [Discord Community](https://discord.gg/duneawakeningdocker)
 - [Community Addons](https://github.com/Red-Blink/dune-docker-addons)

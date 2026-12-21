@@ -30,6 +30,10 @@ For v1.4.71, [restart the Battlegroup once](maps-and-sietches.md#polar-sink-and-
 
 After updating to **v1.4.72**, restart the **Director** once from **Server Control** to load the updated dungeon and instance settings. Schedule this during a quiet period and wait for the Battlegroup to return to **Ready**.
 
+### Upgrading from v1.4.81
+
+Use the usual Console updater. The redesigned Market Board and vehicle cargo fixes become available after the Console update. Startup improvements apply on subsequent game starts and map reconciliations. Keep the conservative startup settings unless you need to tune a capable host. Regis Tanks on Funcom 1.6.05.1 remain experimental. See [Regis Tanks](../how-to/regis-tanks.md) before enabling the patch.
+
 ### Upgrading from v1.4.80
 
 Use the normal Console updater. Existing installations can keep their database, passwords and API keys. Built-in backup schedules continue to run.

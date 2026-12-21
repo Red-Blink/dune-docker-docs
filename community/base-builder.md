@@ -1,6 +1,6 @@
 # Dune Docker Base Builder
 
-[Dune Docker Base Builder](https://blueprints.dunedocker.app/) is a browser-based 3D planning and sharing tool for **Dune: Awakening** bases. Use it to experiment with a layout before committing time and materials in game.
+[Blueprint Studio](https://blueprints.dunedocker.app/studio) is a browser-based 3D planning and sharing tool for **Dune: Awakening** bases. Use it to experiment with a layout before committing time and materials in game.
 
 ## What You Can Do
 
@@ -12,19 +12,19 @@
 - Save public, unlisted, or private projects after signing in as a community member.
 - Explore shared community designs and make an editable copy as a starting point.
 
-The Base Builder is also linked from the Dune Docker Console footer. It runs in your browser and does not require access to your server's Console.
+Open **Blueprints** in the shared website navigation to browse the [Blueprint Gallery](https://blueprints.dunedocker.app/#gallery), or select **Studio** to start a design. The Base Builder link in the Console footer opens the same website. You can browse public designs and build a temporary draft in your browser. Sign in with Discord and join the project Discord community to save, clone, download, import or export blueprints. Members can find their designs under [My Blueprints](https://blueprints.dunedocker.app/my-blueprints) or in the [Dashboard](https://dunedocker.app/dashboard.html#designs).
 
 {% hint style="warning" %}
 The Base Builder is a planning aid. Game updates, missing assets, terrain, stability rules, and world restrictions can affect whether a design can be built exactly as shown. Keep a backup before importing or replacing game data.
 {% endhint %}
 
-[Open Dune Docker Base Builder](https://blueprints.dunedocker.app/)
+[Open Blueprint Studio](https://blueprints.dunedocker.app/studio) · [Browse the Blueprint Gallery](https://blueprints.dunedocker.app/#gallery)
 
 ## Solo Blueprint Installer
 
-The website also provides the signed **Dune Blueprint Installer 0.2.8** for Windows 10/11 x64. It works with supported Retail Solo saves and needs Microsoft Edge WebView2 Runtime. Docker and administrator privileges are not required.
+Open **Blueprint Installer** inside [Studio](https://blueprints.dunedocker.app/studio) to download the current **Dune Blueprint Installer 0.2.12** for Windows 10/11 x64. Windows may show a security prompt while this version awaits its digital signature. It works with supported Retail Solo saves and needs Microsoft Edge WebView2 Runtime. Docker and administrator privileges are not required.
 
-Version 0.2.8 checks the parts of the Solo save needed for the selected operation. Changes to unrelated tables no longer block a compatible import or export. If a game update changes a required definition, the installer stops before changing the save.
+The installer checks the parts of the Solo save needed for the selected operation. Version 0.2.12 supports current Solo save exports. Changes to unrelated tables no longer block a compatible import or export. If a game update changes a required definition, the installer stops before changing the save.
 
 For an import, download a **game-ready Blueprint JSON**, fully exit the game and wait for Steam Cloud synchronization, then select your Solo character and Blueprint. Import delivers the Blueprint to the character's backpack; it does not place the base in the world or grant DLC ownership. Keep a free inventory slot and a separate save backup.
 

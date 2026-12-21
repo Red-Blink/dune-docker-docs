@@ -1,6 +1,6 @@
 # Install a Blueprint
 
-Bring a design from [Blueprint Studio](https://blueprints.dunedocker.app/) into your character's inventory using the Dune Docker Console. You do not need the Windows Blueprint Installer for a Dune Docker server.
+Bring a design from the [Blueprint Gallery](https://blueprints.dunedocker.app/#gallery) or [Blueprint Studio](https://blueprints.dunedocker.app/studio) into your character's inventory using the Dune Docker Console. You do not need the Windows Blueprint Installer for a Dune Docker server.
 
 ## Before You Begin
 
@@ -12,7 +12,7 @@ An import adds a blueprint item, not a completed base. You still place and build
 
 ## Download and Import
 
-1. Open a design in Blueprint Studio and choose **Download**. For your own design in the editor, choose **Export**. Keep the downloaded JSON file.
+1. Open a shared design in the [Blueprint Gallery](https://blueprints.dunedocker.app/#gallery) and choose **Download**. For your own design in [Studio](https://blueprints.dunedocker.app/studio), choose **Export**. Connect Discord and join the project Discord community if prompted. Keep the downloaded JSON file.
 2. Open your server's Dune Docker Console and go to **Players**.
 3. Select the character who should receive the blueprint, then open their **Blueprints** tab.
 4. In **Player Blueprints**, select the downloaded JSON file in the import section and confirm the import. You can import up to ten files at once if the character has enough free backpack slots.
@@ -31,4 +31,4 @@ Check that the import succeeded for the correct character, that their backpack h
 
 ## Playing Solo Instead?
 
-The [Base Installer on Blueprint Studio](https://blueprints.dunedocker.app/) provides a signed Windows installer for Retail Solo saves. Close the game, wait for Steam Cloud to finish, and keep a separate copy of your save before importing. The installer does not require Dune Docker or a game server.
+Open [Blueprint Studio](https://blueprints.dunedocker.app/studio) and select **Blueprint Installer** for the current Windows installer for Retail Solo saves. Close the game, wait for Steam Cloud to finish, and keep a separate copy of your save before importing. The installer does not require Dune Docker or a game server.

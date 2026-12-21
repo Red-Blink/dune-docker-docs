@@ -2,7 +2,7 @@
 
 Regis Tanks are an optional experimental feature, **disabled by default**. They use a build-specific server patch and do not require a client patch. Only supported game builds can enable them.
 
-Console v1.4.80 supports Funcom 1.6.05.0 (server build 2205802). The updater checks compatibility again for each new server build.
+Console v1.4.82 includes the experimental rebase for Funcom 1.6.05.1 (server build 2207598, Steam dedicated-server build 27483470). The previous 2205802 build is also supported. The new patch has passed offline compatibility checks. In-game testing of all six presets and vehicle behavior is still pending. The updater checks compatibility again for each new server build.
 
 ## Enable Tanks
 
