@@ -1,6 +1,6 @@
 # Exchange and Market Bot
 
-The Exchange page includes three related views.
+The Exchange page includes the Market Board, Bot Items, Instant Buyback and Transactions.
 
 ## Exchange
 
@@ -27,6 +27,17 @@ On 1.6.05.0, the two additional grade-zero mural patents have a vendor price of 
 **Download CSV** and **Save as New Plan** include the selected plan's item price, quantity, enabled settings, and custom additions. The bot skips disabled grades during buyback.
 
 After a successful Market Bot action, the Console refreshes Exchange counts automatically.
+
+## Instant Buyback
+
+Use **Exchange → Instant Buyback** to buy items from players without listing them for sale. Review existing listings first. Eligible listings already on the board can sell as soon as you turn it on.
+
+1. Choose one Exchange. **Global** is a separate Exchange. It does not include every market.
+2. Choose **Add Item**, select the exact grade and set the maximum price per unit. The bot pays the seller’s asking price for the entire remaining listing when it fits your budget. Sellers collect through **Take Solari**.
+3. Set a **Daily Solari Limit** for the UTC day and choose how many purchases per hour should pause the bot. Check prices against your own Bot Items to avoid buying an item back for more than you sell it for.
+4. Turn on Instant Buyback and save. With Safety Backups enabled, activation takes one database backup. Individual purchases do not trigger backups. The scheduled buyback skips the same items on this Exchange.
+
+Choose **Pause Now** to stop after any purchase already underway. Check **Recent Instant Purchases** or **Export 30 Days**, adjust the settings, then choose **Resume**. After a restore, [review the spending record](../technical/console/exchange.md#after-a-restore) before enabling purchases again.
 
 {% hint style="warning" %}
 The game database cannot identify every external bot perfectly. Review owner classification settings before relying on bot/player filters for moderation decisions.

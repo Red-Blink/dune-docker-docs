@@ -1,10 +1,12 @@
 # Updates and QA Builds
 
-The Updates page separates the game server from Dune Docker Console updates.
+Open **Updates** to compare installed and available versions of the game server and Dune Docker Console. Choose **Check for Updates** to refresh both. Each card shows its own progress during installation.
 
 ## Game Update
 
 Checks and installs Funcom's current dedicated-server content through SteamCMD. Automatic game-update checks can be enabled on a rolling interval. Read-only checks use short, bounded retries and cache a successful result, while an actual installation keeps the longer download retry policy.
+
+An authorized check can repair missing DNS settings in the orchestrator when a fresh container can resolve Steam. See [Game and Console updates](../how-to/updates.md) for the conditions. If **Fix SteamCMD and Retry** appears after a failed update, review the prompt before continuing. Retrying a game update can disconnect players.
 
 Automatic updates can optionally install a newer Console release after the game update. Tank handling depends on the installed Console version. See [Automatic Restarts and Updates](../how-to/automation.md) and [Regis Tanks](../how-to/regis-tanks.md).
 
@@ -29,6 +31,12 @@ Release notes may require a Battlegroup restart when an update changes a running
 For v1.4.71, [restart the Battlegroup once](maps-and-sietches.md#polar-sink-and-the-facility) after installing both the Console release and the Blood and Ice Game Update so the new maps can register.
 
 After updating to **v1.4.72**, restart the **Director** once from **Server Control** to load the updated dungeon and instance settings. Schedule this during a quiet period and wait for the Battlegroup to return to **Ready**.
+
+### Upgrading from v1.4.82
+
+Install the Console update as usual. Public servers using the default ports should extend their game UDP firewall and forwarding rules to `7777–7840` before starting additional maps. Keep `7888–7951` internal. With custom ports, check **Server Control → Health → Ports / Listeners** and follow [Change Game Ports](../how-to/change-game-ports.md).
+
+Your existing Live Map defaults become **All Maps**. Instant Buyback is optional. Review any existing listings before enabling it, since qualifying listings can sell immediately.
 
 ### Upgrading from v1.4.81
 

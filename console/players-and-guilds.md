@@ -6,6 +6,8 @@ The Players page combines identity, location, progression, inventories, vehicles
 
 Search by character, account, actor or FLS ID. The roster also shows short FLS IDs when the server has one for that character.
 
+Choose a roster filter to see matching players. The counts use the same search and activity filters as the list. Select a character for a full-page view, then choose a section or expand the section menu on a phone. Return to the roster to continue where you left off.
+
 **Specialization** lists each track's keystones and shows which ones the character owns. **Customizations** reports the character's cosmetic unlocks. On supported builds, the Summary's **Vitals** shows the persisted Frostbite stack count.
 
 In the Player Summary, **Identity** beside **Teleport** opens the character and account identifiers. The guild badge appears for guild members. Administrators can open Teleport controls or confirm a kick for an online player from the summary.

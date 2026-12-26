@@ -60,7 +60,7 @@ If Dune Docker runs inside a Linux virtual machine, use the **Linux VM's local I
 The default Dune ports are:
 
 ```text
-UDP 7777-7810
+UDP 7777-7840
 TCP 31982
 TCP 31983
 ```
@@ -91,7 +91,7 @@ Paste the following configuration and replace every `REPLACE_...` value:
 PUBLIC_IP="REPLACE_WITH_PUBLIC_IPV4"
 SERVER_LOCAL_IP="REPLACE_WITH_SERVER_LOCAL_IPV4"
 LOCAL_NETWORK="REPLACE_WITH_LOCAL_NETWORK_CIDR"
-CLIENT_PORTS="7777:7810"
+CLIENT_PORTS="7777:7840"
 RMQ_GAME_PORT="31982"
 RMQ_HTTP_PORT="31983"
 ```
@@ -181,7 +181,7 @@ load_config() {
         fail "LOCAL_NETWORK must use CIDR notation, such as 192.168.1.0/24"
 
     [[ "$CLIENT_PORTS" =~ ^[0-9]+:[0-9]+$ ]] ||
-        fail "CLIENT_PORTS must be a range such as 7777:7810"
+        fail "CLIENT_PORTS must be a range such as 7777:7840"
 
     [[ "$RMQ_GAME_PORT" =~ ^[0-9]+$ ]] ||
         fail "RMQ_GAME_PORT must be numeric"

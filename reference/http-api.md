@@ -28,6 +28,8 @@ Use a signed-in Console session with player read and repair permissions to previ
 | Languages | Bundled dictionaries and authenticated translation suggestions |
 | Realtime Data | Agent health, filtered snapshots, and server-sent events |
 
-The read-only appearance routes report applied variants and dyes for players, vehicle parts, and base pieces. The complete [v1.4.82 endpoint reference](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.82/docs/console/API-REFERENCE.md) also covers item tiers, refining recipes, and vehicle power supply augments.
+The read-only appearance routes report applied variants and dyes for players, vehicle parts, and base pieces. The complete [v1.4.83 endpoint reference](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.83/docs/console/API-REFERENCE.md) also covers item tiers, refining recipes, and vehicle power supply augments.
+
+The v1.4.83 API includes player roster counts, active shipwrecks by Hagga Basin partition, Exchange discovery, and Instant Buyback settings, purchase history, pause and resume actions.
 
 Read [API Authentication and Safety](api-authentication.md) before writing a client. The source dispatcher and tests remain the final authority for behavior on a specific commit.

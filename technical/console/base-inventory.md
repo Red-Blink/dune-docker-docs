@@ -439,6 +439,17 @@ panel hidden and the item unselected.
 | Give several items in one call | `POST …/containers/{placeableId}/give-items` | `duneDb.giveMultipleItemsToBaseContainer()` | `GIVE ITEMS TO STORAGE` |
 | Fill with one eligible catalog item | `POST …/containers/{placeableId}/fill-item` | `duneDb.fillItemToBaseContainer()` | `FILL ITEM TO STORAGE` |
 
+### Container writes and base deletion
+
+Give, Fill and Add share item, grade, quantity, augment and volume checks. Give and Fill split stacks into available slots. Add places a single row and refuses an ambiguous inventory. Player backpacks keep their own capacity rules. The Storage tab and base routes keep their separate item restrictions, audit actions and capacity rules.
+
+The Console tracks writes to base containers, including Give Multiple and Storage grants. It rechecks for queued deletion inside the transaction. Deletion waits for active writes and rechecks the base before it enters the queue. A queued deletion blocks new grants.
+
+- If a write is still active after 30 seconds, deletion returns `409` without queuing. Wait for the change to finish and retry. A base moved into a backup also returns `409`. An unreadable base state returns `503`.
+- A queued deletion causes a grant to return `409` on a base route or `400` on the Storage route.
+- The write record belongs to one Console process. It cannot coordinate independent processes or guarantee ordering for a database statement that finishes after the Console times out.
+- Refills, permissions, land claims and item deletion keep their existing checks. Vehicle cargo has a separate check. A queued base deletion on a live map runs later during restart.
+
 **Corrected 2026-08-19** (code-review follow-up, issue #347): these three
 functions used to be `giveItemToStorage()`/`giveMultipleItemsToStorage()`/
 `fillItemToStorage()` — the same functions the standalone Storage tab's own

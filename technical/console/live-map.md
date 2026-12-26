@@ -1,15 +1,10 @@
 # Live Map
 
-**Status:** Current | **Last Updated:** October 2026
+**Status:** Current | **Last Updated:** December 2026
 
-The Live Map panel renders Hagga Basin and The Deep Desert as pannable,
-zoomable square maps with real-time markers read directly from Postgres --
-players, vehicles, bases, storage, spice, resources, and points of interest.
-Nothing on this page polls the game server itself except the Coriolis seed
-(read from the current game log) and player teleport (a live in-game move); everything
-else is a straight database read. Live actors and active fields refresh every
-5 seconds; the much larger static POI/resource atlas refreshes once per minute
-and is retained between live polls.
+Live Map covers Hagga Basin, Deep Desert and Polar Sink. Most live positions come from the database. Active Shipwrecks uses a separate read-only check inside the running map container. The Coriolis seed comes from the game log. An authorized teleport changes the player’s position in game.
+
+Live actors and active fields refresh every five seconds. The static resource and point-of-interest data refreshes once per minute. Active shipwrecks use their own 20-second interval.
 
 The Deep Desert is not drawn from a picture: it is rendered from the game's own
 map meshes for the layout the current cycle selected, and can be tilted and
@@ -19,11 +14,9 @@ See [API-REFERENCE.md](API-REFERENCE.md#live-map) for the endpoint contract.
 
 ## Map and partition selection
 
-The two **Choose Map** buttons switch between Hagga Basin and The Deep
-Desert. Each map's config (world bounds, image, default partition) lives in
-`LIVE_MAP_CONFIGS` in `duneDb.js`.
+Choose Hagga Basin, Deep Desert or Polar Sink. The layer preset follows the map type even when you switch partitions.
 
-The **Partition** dropdown lists every Hagga Basin and Deep Desert partition
+The **Partition** dropdown lists the relevant world partitions
 known to `world_partition`, including a stopped dynamic partition whose active
 `server_id` has been released. Story and dungeon instances remain excluded by
 map type. A stopped partition is marked **Offline**, and the map explains that
@@ -101,6 +94,24 @@ the far edge of the map silently wraps and there is no way to detect a
 wrapped result from `field_id` alone. This is why the committed archive's
 ground-truth position always wins over the decode when both are available.
 
+**Active Shipwrecks** shows orange LIVE icons for small crashed ships in the
+selected Hagga Basin sietch. Select an icon to see the sietch and world
+coordinates. Search for `shipwreck` to narrow the view. The layer starts on
+and follows your default layers and Auto-Refresh settings. Switch it off to
+stop checking for wrecks.
+
+With Auto-Refresh on, the Console checks every 20 seconds while the map is
+visible. Only wrecks still present at an active encounter appear. A count of
+zero means the check completed and found none. The layer reports when the
+map is offline, the game build is unsupported or live positions are unavailable.
+An unavailable reading clears old pins and leaves the other layers working.
+
+This layer reads encounter and wreck positions from the running map process
+using a read-only, build-specific check inside the map container. It currently
+supports Linux server build `2207598-0-shipping`. No extra installation or
+permission changes are required. After a game update the reader needs to be
+verified against the new server build before it can show positions again.
+
 **Ores & Metals**, **Scrap & Wrecks**, and **Plants & Fibers** come from
 `dune.markers` through the same POI registry described next.
 
@@ -132,7 +143,7 @@ than sub-groups of `poi`, so each has its own legend row.
   **Sector Grid** (the Deep Desert, on the rendered terrain and the flat image
   alike) and **Elevation Lines** (only while the rendered terrain is drawing --
   it is a shader effect, and on the flat image would do nothing). They are not
-  marker categories and are not part of Default Layer Settings: Sector Grid
+  marker categories and are not part of Layer Presets: Sector Grid
   starts on and Elevation Lines off, each time the panel opens.
 - **Expandable categories** (`EXPANDABLE_KEYS` in `LiveMapPanel.tsx`) show
   the real sub-types actually present in the loaded data -- never a
@@ -145,17 +156,25 @@ than sub-groups of `poi`, so each has its own legend row.
   disappear, only a genuinely empty category's row does.
 - **Section headers** ("Spice & Resources", "World") carry a toggle-all
   checkbox that cascades to every member category and its sub-types.
-- The gear icon opens a **Default Layer Settings** popover: per-category
-  and per-sub-type checkboxes, independent of the live legend's own
-  checkboxes. **Save as Default** persists the popover's state to this
-  browser's `localStorage` under `duneLiveMapDefaultLayers` (category
-  on/off) and `duneLiveMapDefaultSubtypeLayers` (nested per-category
-  sub-type on/off) -- read by `console/web/src/features/liveMap/
-  liveMapLayerDefaults.ts`. A newly-discovered sub-type with no saved
-  default of its own inherits its **category's** own default rather than
-  always defaulting to visible, so a category whose default is off never
-  shows a mismatched "checked" top-level box for sub-types no one has
-  toggled yet.
+- Open the gear beside **Layers** to edit **Layer Presets** for this browser.
+  **All Maps** starts with your existing default layers. Hagga Basin, Deep
+  Desert and Polar Sink each follow it until you save a custom preset.
+  Partitions of the same map share a preset.
+- To keep the live layer choices for the current map, open the gear and
+  choose **Save Current View as Default**. This saves marker visibility,
+  including player status and individual vehicle, resource and POI types.
+  It leaves search, camera position, partition and terrain controls alone.
+- To edit by hand, select a map or **All Maps**, expand a category to choose
+  individual types and select **Save Changes**. You can edit several maps
+  before saving. The dots mark unsaved scopes. Closing without saving
+  discards those edits. A new type follows its category until customized.
+- **Use Global Defaults** removes the selected map's override. **Reset to
+  Defaults** restores the Console's original choices for the selected scope.
+  Confirm either with **Save Changes**. Changing **All Maps** leaves custom
+  presets intact.
+- Live legend toggles stay separate for each map while Live Map is open.
+  Reopening Live Map restores the saved presets. Other browsers and server
+  admins keep their own preferences.
 
 ## Coriolis seed and countdown
 

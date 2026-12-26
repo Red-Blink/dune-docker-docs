@@ -7,10 +7,12 @@ For public hosting, forward the game-facing ports to the server running Dune Doc
 | `8088` | TCP | Web Console. Restrict this to trusted administrators. |
 | `31982` | TCP | RabbitMQ game messaging endpoint. |
 | `31983` | TCP | RabbitMQ game HTTP endpoint. |
-| `7777–7810` | UDP | Game traffic and map instances. |
+| `7777–7840` | UDP | Default client traffic for the core maps, Sietches and dynamic maps. |
 | `32000–32015` | UDP | Optional direct public-directory latency checks. Relay fallback remains available when closed. |
 
 The exact UDP assignments and Console port can be changed. Use `dune ports` to inspect the effective profile rather than relying on memory.
+
+For public servers on the default ports, extend existing game forwarding and firewall rules through UDP `7840` before starting additional maps. Keep the internal IGW range `7888–7951` off the public internet. Check custom ranges under **Server Control → Health → Ports / Listeners**.
 
 ## Public IP and NAT
 

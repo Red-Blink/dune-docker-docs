@@ -17,6 +17,8 @@ Existing per-map settings are retained when changing unrelated maps. The Console
 
 Eligible maps expose **Idle Unload Delay** in their **Edit** panels. Choose a delay from 30 to 3,600 seconds, or leave the field blank to use the server default. For Polar Sink in Always On mode, this delay applies to extra worlds. The overview shows a countdown for instances eligible to unload and running counts in the map group headers.
 
+The default UDP ranges support 64 port pairs, including the core maps. If an Always On map stays queued because no free UDP ports are available, open **Server Control → Health** and compare **Ports / Listeners** with [the game port ranges](../how-to/change-game-ports.md). Custom starting ports can reduce capacity. Memory and CPU still limit how many maps can run together.
+
 ## Polar Sink and The Facility
 
 {% hint style="warning" %}

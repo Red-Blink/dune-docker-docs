@@ -28,6 +28,8 @@ Open **Bases**, expand a base and select **Inventory**. Select a container befor
 
 **Give Multiple Items** checks the entire list before changing the container. If any entry breaks a container rule or exceeds the available slots or volume, nothing is added. Correct the named entry or reduce the quantity and submit the list again.
 
+Give, Fill and Add check the destination before writing. If the Console cannot identify a single valid inventory, check the selected container before retrying. A base queued for deletion blocks new storage writes. Deletion waits for a storage change already in progress.
+
 **Add Item** still requires the owning map to be stopped. It creates a separate stack in the highest free slot of a fixed grid. Mineral Vaults now accept the additional metal resources listed by the game.
 
 **Water** displays liters and excludes unbuilt devices. Ice Refineries show their 5 L capacity. A holder with an unknown capacity shows only its current volume. Neither is a refill target.

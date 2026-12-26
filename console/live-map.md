@@ -12,6 +12,18 @@ Available layers can include online players, bases, vehicles, spice/resource fie
 
 Regis Tanks use their own icon in the vehicle layers and on the map. Expand or collapse a layer group with its **+ / −** control; changing a layer's visibility does not enable or spawn a vehicle.
 
+### Save a preset for each map
+
+Open the gear beside **Layers**. **All Maps** starts with the defaults already saved in this browser. Choose **Hagga Basin**, **Deep Desert**, or **Polar Sink**, expand a category to select specific vehicles, resources or points of interest, then choose **Save Changes**. All partitions of that map share the preset.
+
+To keep what you see on the current map, choose **Save Current View as Default**. This saves layer visibility and filters. Your camera position, search and selected partition stay separate. Choose **Use Global Defaults** and **Save Changes** to make one map follow **All Maps** again.
+
+### Find active shipwrecks
+
+Select a running Hagga Basin Sietch and turn on **Active Shipwrecks**. Select an orange **LIVE** marker to see its coordinates. **Scrap & Wrecks** shows static locations separately. With **Auto-Refresh** on, the Console checks every 20 seconds while the map is visible.
+
+A count of zero means the check succeeded and found no active wrecks. An offline map, unsupported game build or unavailable reading clears old markers and shows a status instead.
+
 Deep Desert coordinates include their A1–I9 sector where applicable. Vehicles that are traveling, backed up, or awaiting recovery are labeled from their recorded lifecycle state instead of being presented as spawned in a nonexistent partition.
 
 ## Actions

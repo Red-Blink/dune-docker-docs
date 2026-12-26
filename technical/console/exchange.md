@@ -2,18 +2,11 @@
 
 **Status:** Current | **Last Updated:** December 2026
 
-The Market Board is a **read-only** view of the in-game CHOAM exchange. It reads the
-game's own exchange tables (the game writes them; the console never mutates them) so
-an admin can see what is currently listed for sale — prices, stock, and sellers — at
-a glance, using the Console's theme and components.
+The Market Board reads current prices, stock and sellers from the game’s Exchange tables. Browsing the board leaves listings unchanged. Authorized Market Bot actions can change listings and buy items.
 
 See [API-REFERENCE.md](API-REFERENCE.md#market-board) for the endpoint contract.
 
-The panel has three tabs: **Exchange** (the read-only board below), **Bot
-Items** (the Market Bot's editable catalog — see [Bot items](#bot-items-catalog-overrides)),
-and **Transactions** (completed-order activity). Switching tabs keeps filters and
-unsaved Bot Items. If the active seed plan or saved item overrides change while an edit is open, the editor keeps the original draft available for review and pauses saving until the current plan is reloaded. Above the tabs, accounts with Market Bot access see the next
-reseed, the next buyback, and whether safety backups are on. Accounts with write access can start both runs. **Seller Filters** and **Market Bot Settings** work the same from every tab.
+The four tabs are **Exchange**, **[Bot Items](#bot-items-catalog-overrides)**, **[Instant Buyback](#instant-buyback)** and **Transactions**. Switching tabs keeps filters and unsaved Bot Items. If the active seed plan or item overrides change, the editor preserves the draft and pauses saving until you reload the active plan. Accounts with Market Bot access see the next reseed and buyback, and whether safety backups are on. Accounts with write access can start both runs. **Seller Filters** and **Market Bot Settings** work the same from every tab.
 
 ## What it shows
 
@@ -228,8 +221,7 @@ Exchange Bot addon drives through the scheduler bridge, now first-class):
   console matches them against the requested Steam-linked character and removes
   the IDs before uploading the player-scoped snapshot. Other players' listings
   and raw Steam IDs are never published.
-- **Backup labeling and retention**: every Market Bot database write is preceded
-  by a backup whose filename carries the origin (for example
+- **Backup labeling and retention.** With Safety Backups enabled, the Console backs up the database before sweeps, reseeds and NPC listing removals that change the market. The filename includes the origin (for example
   `dune-db-market-bot-buyback-<scope>-<timestamp>.backup`; the sidecar's
   `backup_origin` records `market-bot-seed`, `market-bot-buyback`, or
   `market-bot-unseed`), and the Backups page shows them as **Market Bot
@@ -238,9 +230,10 @@ Exchange Bot addon drives through the scheduler bridge, now first-class):
   ones are pruned by the sidecar origin — including unlabeled ones written by
   earlier releases. Manual, automatic, and safety backups are never candidates.
   Set `DUNE_MARKET_BOT_BACKUP_KEEP` to change the count.
+  Activation backups use the separate `instant-buyback` origin. `DUNE_INSTANT_BUYBACK_BACKUP_KEEP` controls retention independently and defaults to five backups.
 - **Safety Backups toggle**: the **Safety Backups** block above the Market Bot
   tabs turns these backups off for the whole bot — buyback, reseed, and NPC
-  listing removal, scheduled and manual. It is on by default; turning it off
+  listing removal, scheduled and manual, and activation of Instant Buyback. It is on by default. Turning it off
   asks for confirmation and the server requires the phrase
   `DISABLE MARKET BOT BACKUPS`, while turning it back on needs none. The setting
   lives in `runtime/generated/market-bot/settings.json`; a missing or corrupt
@@ -346,6 +339,31 @@ Saved edits reach the market with the next reseed.
   `exchange:market-write` — the same actions as the reseed/buyback schedule
   routes.
 
+### Instant Buyback
+
+The Console checks the selected Exchange about once per second. Each enabled rule specifies an item, an exact grade and a maximum unit price. Matching listings already on the Exchange are eligible immediately. **Global** identifies one Exchange. A listing on another Exchange stays there.
+
+- The bot buys the entire remaining listing at the asking price. If the full amount exceeds the remaining daily budget, the listing stays available. For partially sold orders the bot checks remaining units. It skips an ambiguous single unit.
+- Rules are buy-only. Use **Bot Items** for sales. Scheduled buyback skips instant items on the same Exchange, including while paused. The seller collects Solari as usual.
+- Processed Ice, Solari and blocked items remain excluded. Vendor-only schematics require **Buy Back Vendor-Only Schematics**. Where a vendor price is known, the cap stays below it. Check for cases where the bot would pay more than its own sale price.
+- Enabling Instant Buyback with Safety Backups on takes one full database backup. A failure leaves it off. Price changes, purchases, restarts and **Resume** do not create backups.
+
+#### Spending record
+
+The database commits the purchase and spending record together. The limit resets at midnight UTC. The hourly threshold defaults to 100 purchases. Once reached, buying stays paused until an administrator chooses **Resume**. This resets the hourly count and keeps the daily spend.
+
+The Console stores rules in `runtime/generated/market-bot/instant-buyback.json`. A missing or damaged file prevents purchases. **Recent Instant Purchases** shows the last 50. **Export 30 Days** includes seller, price, quantity and the applicable maximum. Check Transactions and the audit log for completed purchases.
+
+#### After a restore
+
+Console and CLI restores block buying before replacing the database. If the restore fails, resolve it before resuming. A restored spending record starts paused. Check the purchases, prices and limits, then choose **Resume**. If the backup predates the spending record, save **Off** and then **On** to initialize it. Review the daily budget first.
+
+For a manual restore, pause purchases and stop all Console workers before replacing the database. Verify the restored state before restarting the workers.
+
+#### If something was bought by accident
+
+Choose **Pause Now** and wait for the current purchase to finish. Correct the rule, review the purchase export and choose **Resume** when ready. Restoring a database backup rewinds the entire world, including unrelated player progress.
+
 ### EDA Exchange Bot retirement
 
 EDA Exchange Bot is retired because Market Bot is now part of the console. On the
@@ -367,5 +385,4 @@ the Market Bot button at all. All mutations are rate-limited and audited.
 The board itself is strictly read-only over game data — it only *classifies and
 hides* listings. The Market Bot above is the deliberate exception: its seed and
 buyback runs write the game's exchange tables, always behind an explicit RBAC
-action, a confirm dialog (for manual runs), an audit entry, and a pre-write
-database backup.
+action, a confirmation dialog for manual runs and an audit entry. With Safety Backups on, the Console backs up the database before those runs and once when you enable Instant Buyback.

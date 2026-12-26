@@ -218,7 +218,7 @@ them.
 
 | Method | Route | Description | Parameters |
 |--------|-------|-------------|------------|
-| GET | `/api/players` | List players (paginated). Set `recentOnly=1` to keep online players and hide offline players beyond the configured inactivity threshold. | `q?`, `page?`, `pageSize?`, `status?` (`all`, `online`, `offline`, or `banned`), `sortColumn?`, `sortDirection?`, `recentOnly?` |
+| GET | `/api/players` | List players (paginated). Set `recentOnly=1` to keep online players and hide offline players beyond the configured inactivity threshold. `statusCounts` (`all`, `online`, `offline`, `banned`) is how many players each `status` lists with the same `q` and `recentOnly`. it is absent when the database cannot filter by status. | `q?`, `page?`, `pageSize?` (1-200, default 50), `status?` (`all`, `online`, `offline`, or `banned`), `sortColumn?`, `sortDirection?`, `recentOnly?` (`1`) |
 | GET | `/api/players/list-settings` | Read the Active Players visibility threshold (`null`/Never by default) and whether the current session may change it | None |
 | POST | `/api/players/list-settings` | Change the inactivity threshold; `null` means Never | `inactiveWeeks` (whole number from 1 to 8, or `null`) |
 | GET | `/api/players/online` | List currently online players | `page?`, `pageSize?` |
@@ -388,7 +388,7 @@ filter returns all roster relationships.
 | POST | `/api/bases/{baseId}/child-access` | Set specific pieces to specific access levels (1-5); queued for the next map restart instead if the base's map is live (`result.queued`). Requires `{ updates: [{ actorId, accessLevel }], confirmation: "SET CHILD ACCESS" }` | `baseId`, `updates[]` |
 | GET | `/api/bases/pending-child-access` | List queued permission changes, grouped by restart target. Each entry carries its own `updates[]` payload | None |
 | DELETE | `/api/bases/{baseId}/queued-child-access` | Discard a base's queued permission changes | `baseId` |
-| DELETE | `/api/bases/{baseId}` | Permanently delete a base and everything on it (queued instead if the map isn't safely writable right now); takes a full-database safety backup first. Requires `{ confirmation: "DELETE BASE" }` | `baseId` |
+| DELETE | `/api/bases/{baseId}` | Permanently delete a base and everything on it (queued instead if the map isn't safely writable right now). takes a full-database safety backup first. Waits for a Give, Fill or Add already running on the base, and answers 409 if one is still running after 30 seconds (409 too if the base was picked up into a backup meanwhile, 503 if its state cannot be read). Requires `{ confirmation: "DELETE BASE" }` | `baseId` |
 | GET | `/api/bases/pending-deletes` | List queued base deletes, grouped by restart target | None |
 | DELETE | `/api/bases/{baseId}/queued-delete` | Cancel a base's queued delete | `baseId` |
 | GET | `/api/base-backups` | List the game's base backups (picked-up bases) optionally for one player; includes a `supported` flag, `missing[]` when schema support is incomplete, and `maps[]` (maps a backup can be moved to) | `playerId?` (player pawn id, to list one player's backups); returns 404 if playerId is not a player |
@@ -682,6 +682,13 @@ blacklist behaves.
 | POST | `/api/exchange/market/seed/run` | Run a market reseed now with the saved schedule (backup → clear bot listings → seed) | None |
 | POST | `/api/exchange/market/seed/clear` | Remove the bot's NPC listings from one exchange without reseeding (probe → backup → clear; no backup when the bot has none). Player listings and pending seller payments are never touched. Requires `exchange:market-write`. Rate-limited. | body: `exchangeId?` (defaults to the saved seed schedule's exchange) |
 | POST | `/api/exchange/market/settings` | Save bot-wide Market Bot settings. `safetyBackups: false` skips the pre-write backup for buyback, reseed, and clear runs (scheduled and manual) and requires `confirmation: "DISABLE MARKET BOT BACKUPS"`; re-enabling needs no phrase. `contentPacks` lists the optional content packs to include (default none). `vendorOnlyBuyback: true` lets buyback take vendor-only Polar Cap schematics whose rows are switched on (default off). Current settings are returned as `settings` by `GET /api/exchange/market`, which also lists the packs as `contentPacks` (`id`, `label`, `items`, `enabled`). Requires `exchange:market-write`. Audited, rate-limited. | body: `safetyBackups?` (boolean; omitted keeps the current value), `contentPacks?` (array of known pack ids, currently `1.6.0`; replaces the list, omitted keeps it), `vendorOnlyBuyback?` (boolean; omitted keeps the current value), `confirmation?` (`DISABLE MARKET BOT BACKUPS`, required only when turning backups off) |
+| GET | `/api/exchange/market/exchanges` | Discover exchanges (BIGINT ids as strings. access-pointed exchanges first) with the game's `name` and the open `playerListings` | None |
+| GET | `/api/exchange/market/instant-buyback` | Instant Buyback settings with display data per item (`displayName`, `icon`, `blocked`, `vendorOnly`, `vendorCap`, `botPrice`), a `revision`, the state of the spending record (`ledger`: `ready`, `missing` or `unavailable`), `paused` (`at`, `reason`), `elsewhere` (`exchangeId`, `listings`: matching listings on an exchange the bot does not watch, or null), today's totals (UTC, null while unknown), the last error, and the last 50 purchases | None |
+| GET | `/api/exchange/market/instant-buyback/catalog` | Item picker for Instant Buyback: catalog items players can trade on the Exchange | query: `q?` |
+| GET | `/api/exchange/market/instant-buyback/purchases` | Recorded instant purchases, newest first, at most 10,000 (`truncated`) | query: `days?` (1-366, default 7) |
+| POST | `/api/exchange/market/instant-buyback` | Replace the Instant Buyback settings (audited, rate-limited). Turning it on takes a safety backup first when Safety Backups are on. Requires `exchange:market-write`. Returns 409 when `revision` is given and no longer current. | body: `enabled`, `exchangeId`, `dailyLimit` (0-999999999999 Solari per UTC day, above 0 while enabled), `hourlyPurchases?` (1-10000, default 100), `items` (up to 500 of `{templateId, qualityLevel? (0-5), price (1-999999999), enabled?}`), `revision?` |
+| POST | `/api/exchange/market/instant-buyback/pause` | Stop instant purchases at once, after a purchase that is already running. Requires `exchange:market-write` | None |
+| POST | `/api/exchange/market/instant-buyback/resume` | Continue after a pause and restart the hourly purchase count. Requires `exchange:market-write` | None |
 | GET | `/api/exchange/market/plans/csv` | Download the selected (or active) seed plan as CSV, with the Items editor's price/listings/enabled edits and added items applied (`enabled` column) | query: `planId?` |
 | POST | `/api/exchange/market/plans/csv` | Upload a UTF-8 CSV as the current seeding list: creates or replaces a named custom plan and makes it active. Only the documented seed-plan columns (names and numbers) are accepted; extra columns, SQL/JSON/HTML, formulas, and non-numeric cells are rejected. The bundled plan is never overwritten. Requires `exchange:market-write`. Rate-limited. | multipart: `file` (`.csv`), `name?` (friendly name; required when creating a plan), `planId?` (existing custom plan to replace) |
 | POST | `/api/exchange/market/plans/active` | Set the active seed plan used by reseed and buyback | body: `planId` (`bundled` or a custom plan id) |
@@ -725,9 +732,7 @@ Schedules saved here are marked `source: "console"`, run unattended inside the
 console API process, and do not require an addon; the seed plan is the **active**
 named plan (the bundled `runtime/data/market-seed-plan.json` until the operator
 imports a CSV-backed list and sets it active). `buybackPercent` is an integer
-from 1 to 500. Every write is preceded by a database
-backup unless Safety Backups are turned off (`POST /api/exchange/market/settings`), and buyback runs probe eligibility read-only first so idle intervals
-never take a backup. See [exchange.md](exchange.md#market-bot) for behavior
+from 1 to 500. Safety Backups cover market sweeps that make changes and activation of Instant Buyback. Individual instant purchases do not trigger a backup. See [exchange.md](exchange.md#market-bot) for behavior
 details.
 
 ---
@@ -886,6 +891,7 @@ coordinate conversion.
 | GET | `/api/map/capabilities` | Get map feature capabilities | None |
 | GET | `/api/map/markers` | Get map markers & configuration (actors, merged with spice/POI rows; response also includes `coriolisSeed`, `coriolisNextCycleAt`, `coriolisSeedStaleSince`, and `coriolisLayout`) | `map?`, `partitionId?`, `static?` (`0` omits static archive/POI rows for lightweight live refreshes) |
 | GET | `/api/map/spice` | Get spice/flour-sand layers (static pool, active blows, flour sand) for a map/partition | `map?`, `partitionId?` (query params) |
+| GET | `/api/map/shipwrecks` | Read active Hagga Basin wrecks for a ready sietch with `maps:read`. Returns `status` (`ready`, `unsupported` or `unavailable`) and `rows` of `shipwreck_active` markers. Only `ready` with empty rows means zero wrecks. | `partitionId` (required) |
 | GET | `/api/map/poi` | Get registry-driven POI layers (ore, scrap, flora, poi, house_representative, trainer, fortress, hazard, enemy) for a map | `map?` (query param) |
 | POST | `/api/map/teleport-player` | Teleport a player to coordinates in the player's current ready partition; this never starts a dynamic map or crosses partitions | `playerId`, `x`, `y`, `z`, `yaw?`, `partitionId?`, `online?` |
 | GET | `/api/map/partitions` | List live-map partitions, including `alive` and `ready` runtime state for stopped dynamic maps | None |

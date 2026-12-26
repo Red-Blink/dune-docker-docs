@@ -5,9 +5,15 @@ Use the **Updates** page. A Console update and a game update are different opera
 | Operation | What it changes | What to expect |
 | --- | --- | --- |
 | Console update | Administration software, UI, scripts, and bundled fixes | The Console is replaced; follow the release notes for any required game-service restart. |
-| Refresh Game Check | Checks the installed and available game builds | Does not install game files. A failed check is not itself a failed installation. |
+| Check for Updates | Refreshes game and Console versions | Checks availability without installing an update. |
 | Game update | Funcom dedicated-server files and deployment | Plan for game-service interruption and wait for deployment and readiness to complete. |
 | QA build | Unreleased Console changes for authorized testers | Can contain unfinished changes; back up and review what is being tested. |
+
+## If Steam cannot resolve hostnames
+
+An authorized **Check for Updates** or an automatic game check can repair the orchestrator when Docker created it without a DNS nameserver. From a terminal, run `dune update check --repair-dns` to request the same check.
+
+The updater first checks whether a fresh container can resolve Steam. It only recreates an idle orchestrator with the expected network and configuration. It leaves custom DNS settings alone. If the fresh container also fails, check the host and Docker DNS settings. Increasing the SteamCMD timeout will not supply a missing nameserver.
 
 ## Before Updating
 
