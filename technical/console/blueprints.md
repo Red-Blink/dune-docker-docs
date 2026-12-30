@@ -128,7 +128,11 @@ Exports a blueprint as downloadable JSON file.
     }
   ],
   "placeables": [...],
-  "pentashields": [...]
+  "pentashields": [...],
+  "designer": {
+    "coordinateConvention": "game-v1",
+    "placeableRotationConvention": "native-yaw-y"
+  }
 }
 ```
 
@@ -145,7 +149,9 @@ Imports one or more blueprint JSON files.
 - Max files per batch: 10 (frontend-enforced)
 - Player must exist in `dune.player_state`
 - Inventory must exist in `dune.inventories` (type 0)
-- Blueprint must have at least one `instances`, `placeables`, or `pentashields` array
+- Keep the `designer` block when editing a file. Without `placeableRotationConvention` the importer converts rotations from the older format.
+- Include at least one structure or placeable after filtering. Shield scale data alone cannot create a Solido.
+- Link each scale to a distinct horizontal or vertical shield surface. The Console repairs older zero-based references to one-based placeables only if the complete set matches. An unresolved link stops the import before the Console creates an inventory item.
 - `Totem_Small_Placeable` and `Totem_Placeable` claim consoles are removed before import; linked pentashield rows are removed with them
 - A blueprint containing only a claim console is rejected instead of creating an empty Solido item
 - Player can be online — import succeeds with relog warning

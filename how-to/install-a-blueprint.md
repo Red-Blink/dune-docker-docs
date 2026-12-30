@@ -21,6 +21,10 @@ An import adds a blueprint item, not a completed base. You still place and build
 
 The Blueprints tab also offers a community browser for installing shared designs directly. A manual JSON download is useful for private designs or files someone sends you.
 
+## If a Shield Link Fails
+
+Each shield scale needs its own matching surface. The Console repairs older numbering mismatches when every link has a unique match. If a link remains ambiguous, the import stops before creating a backpack item. Export a fresh copy of the original design in Studio and try again.
+
 ## If Equipment Projects at an Angle
 
 Console v1.4.68 corrected equipment rotation for file imports and Community Blueprint installs. If the walls appear correct but the equipment in an older Solido projects tilted or floating, reimport the original JSON or reinstall the community design to obtain a corrected Solido.

@@ -6,7 +6,13 @@ Settings contains installation-wide choices such as Console access, public direc
 
 To receive notifications when a Battlegroup restart finishes or a game or Console update becomes available, open **Settings → Notifications → Webhooks → Add Webhook**. Choose **Discord** or **Generic JSON**, paste the public HTTPS webhook URL, and select the events you want. Select **Save Webhooks**, then **Send Test** to confirm delivery.
 
-You can configure up to five destinations. Select map instance events to receive alerts when a world starts, stops, or crashes. Use the event filters to narrow which alerts a destination receives and configure optional role mentions for Discord. Update checks default to once an hour. Each destination shows its last delivery result. Saved URLs and optional signing secrets stay hidden. [Delivery behavior and JSON payload reference](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.71/docs/integrations/webhooks/README.md)
+You can configure up to five destinations. Select map instance events to receive alerts when a world starts, stops, or crashes. Use the event filters to narrow which alerts a destination receives and configure optional role mentions for Discord. Update checks default to once an hour. Each destination shows its last delivery result. Saved URLs and optional signing secrets stay hidden. [Delivery behavior and JSON payload reference](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/v1.4.84/docs/integrations/webhooks/README.md)
+
+### Schedule a Daily Report
+
+Open the destination, enable **Daily Report**, set **Time** and **Timezone**, then choose **Save Webhooks**. This optional report summarizes the past 24 hours of map starts, restarts, failures and the most frequently started maps. It starts off disabled. The selected time zone follows daylight saving changes.
+
+Discord updates a single card during a Battlegroup restart and groups nearby map starts. Failures get a separate alert.
 
 ## Privacy Controls
 

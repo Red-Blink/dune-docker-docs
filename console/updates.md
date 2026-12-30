@@ -32,6 +32,12 @@ For v1.4.71, [restart the Battlegroup once](maps-and-sietches.md#polar-sink-and-
 
 After updating to **v1.4.72**, restart the **Director** once from **Server Control** to load the updated dungeon and instance settings. Schedule this during a quiet period and wait for the Battlegroup to return to **Ready**.
 
+### Updating to v1.4.84
+
+Check `ADMIN_DB_POOL_SIZE` before updating. The Console now honors this setting, including an old override of 5. Remove the override to use the default of 12 connections.
+
+The map queue fixes run in the Autoscaler. If it was already running during the Console update, run `runtime/scripts/dune autoscaler restart` from the installation directory during a quiet moment to load the updated script. A later Battlegroup restart also loads it.
+
 ### Upgrading from v1.4.82
 
 Install the Console update as usual. Public servers using the default ports should extend their game UDP firewall and forwarding rules to `7777–7840` before starting additional maps. Keep `7888–7951` internal. With custom ports, check **Server Control → Health → Ports / Listeners** and follow [Change Game Ports](../how-to/change-game-ports.md).

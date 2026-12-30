@@ -19,6 +19,12 @@ Eligible maps expose **Idle Unload Delay** in their **Edit** panels. Choose a de
 
 The default UDP ranges support 64 port pairs, including the core maps. If an Always On map stays queued because no free UDP ports are available, open **Server Control → Health** and compare **Ports / Listeners** with [the game port ranges](../how-to/change-game-ports.md). Custom starting ports can reduce capacity. Memory and CPU still limit how many maps can run together.
 
+### When a Map Stays Queued
+
+A map can wait while another map starts. The Autoscaler now remembers when a running instance became ready, even after its startup message leaves the recent logs. It can reclaim an inactive assignment once it verifies that the slot is safe to reuse. A manual start also rechecks the selected partition before launch.
+
+If the queue stops moving, note the map, time and whether travel or **Start Map** triggered the request. Open **Logs** and save the relevant **Autoscaler** and **Director** entries before restarting. Remove player identifiers and private details before sharing.
+
 ## Polar Sink and The Facility
 
 {% hint style="warning" %}

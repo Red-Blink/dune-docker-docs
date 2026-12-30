@@ -60,6 +60,16 @@ Targeted repair actions address known inconsistent game records without blindly 
 
 Character recovery restores a locally deleted character record; it is not a cross-server transfer rollback and does not recreate data that has already been purged by the game.
 
+### Recover a Welcome Back Package
+
+A **Welcome Back** row appears under **Players → Admin → Repair** when the Console detects an eligible failed claim. Have the player check **Rewards** and their backpack first. If anything arrived, stop and review it before proceeding.
+
+When the character is fully offline, select a **Research tier** from 1 to 6 and review the items. Choose **Recover Package**, confirm the player received nothing, then select **Confirm and Queue**. If space runs out, have the player clear backpack slots and log out again. The Console can deliver the remaining items on later logouts.
+
+### Adjust Solari
+
+Wait for a full logout before using **Quick Rewards**. Enter a positive amount to add Solari or a negative amount to subtract them. For example, `-500` removes 500 Solari. A character changing maps may still have an active session. The Console blocks the edit until it can confirm the character is offline.
+
 ## Giving Items
 
 **Give Item** keeps the selected item, quantity and grade for the same player. For a large delivery, have the player store each batch before sending the next. **Add Item** queues a row and clears the form for the next item.

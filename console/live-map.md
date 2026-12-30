@@ -20,7 +20,9 @@ To keep what you see on the current map, choose **Save Current View as Default**
 
 ### Find active shipwrecks
 
-Select a running Hagga Basin Sietch and turn on **Active Shipwrecks**. Select an orange **LIVE** marker to see its coordinates. **Scrap & Wrecks** shows static locations separately. With **Auto-Refresh** on, the Console checks every 20 seconds while the map is visible.
+Select a running Hagga Basin Sietch or Deep Desert partition and turn on **Active Shipwrecks**. Select an orange **LIVE** marker to see its coordinates. **Scrap & Wrecks** shows static locations separately. With **Auto-Refresh** on, the Console checks every 20 seconds while the map is visible.
+
+In the Deep Desert, the pin follows the wreck's recorded position. A sandworm can remove a wreck before the encounter ends. Spice markers near the map boundary now use the corrected sector when the recorded coordinates wrap.
 
 A count of zero means the check succeeded and found no active wrecks. An offline map, unsupported game build or unavailable reading clears old markers and shows a status instead.
 

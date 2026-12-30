@@ -33,6 +33,8 @@ Common targets include Gateway, Director, Survival, Overland, PostgreSQL, Rabbit
 - **Doctor** gathers safe diagnostics for common installation and runtime problems.
 - **Ports/Ping** help separate local service health from external connectivity.
 
+If Funcom reports an inactive Battlegroup, review **Status**, **Readiness** and **Doctor** together. A running container alone cannot confirm that players can join.
+
 Readiness totals count the checks that are currently ready. For example, a Funcom/FLS token mismatch must reduce a previously complete total rather than leave **4 of 4** while that service reports an error. Performance warnings such as **Critical** describe resource pressure; they are not proof that a service has failed.
 
 Status and readiness are refreshed independently of slower diagnostics, so the main controls can become usable while Doctor is still loading. During a Start, Stop, or Restart, the Console requests fresh readings rather than treating an older ready snapshot as completion.

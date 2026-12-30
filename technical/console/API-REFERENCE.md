@@ -299,7 +299,9 @@ filter returns all roster relationships.
 
 | Method | Route | Description | Parameters |
 |--------|-------|-------------|------------|
-| POST | `/api/players/{playerId}/add-currency` | Add currency | `currencyId`, `amount`, `confirmation` |
+| POST | `/api/players/{playerId}/add-currency` | Adjust an offline wallet. Negative amounts subtract. Returns HTTP 409 (`CURRENCY_REQUIRES_OFFLINE`) until logout is confirmed. | `currencyId` (0 for Solari by default, 1 for House Credit), `amount` (nonzero integer up to 10^12 in magnitude), `confirmation: "ADD CURRENCY"` |
+| GET | `/api/players/{playerId}/welcome-back` | Read a failed Welcome Back claim and any recovery options. Requires a browser session with both `players:repair` and `players:give-item`. | Player pawn ID |
+| POST | `/api/players/{playerId}/welcome-back` | Queue recovery for an offline character with a claim in `review`. Same access as the GET. | `id`, `tier` (1 to 6), `emptyConfirmed: true`, `confirmation: "RECOVER WELCOME BACK"` |
 | POST | `/api/players/{playerId}/add-faction-reputation` | Add faction reputation | `factionId`, `amount`, `confirmation` |
 | POST | `/api/players/{playerId}/faction` | Assign Atreides, Harkonnen, or Neutral | `factionId` (`1`, `2`, or `3`), `confirmation` |
 | POST | `/api/players/{playerId}/add-intel` | Add intel | `amount`, `confirmation` |
@@ -1076,12 +1078,18 @@ semantics.
 
 ---
 
+## Server Activity
+
+| Method | Route | Description | Parameters |
+|--------|-------|-------------|------------|
+| GET | `/api/server-activity` | Read a saved arrival comparison. Requires an owner or admin browser session with `admin:activity:read` and `players:read`. | `view=arrival` and `id` (snapshot ID) |
+
 ## Settings & Public Directory
 
 | Method | Route | Description | Parameters |
 |--------|-------|-------------|------------|
 | GET | `/api/settings/webhooks` | Read notification settings, limits and last delivery status. Requires `settings:read`. Saved URLs and secrets are omitted. | None |
-| POST | `/api/settings/webhooks` | Replace webhook settings. Requires `settings:write`. | `updateCheckMinutes`, `webhooks` |
+| POST | `/api/settings/webhooks` | Replace webhook settings. Requires `settings:write`. A destination can opt into `dailyReport` and set `dailyReportTime` and `dailyReportTimezone`. | `updateCheckMinutes`, `webhooks` |
 | POST | `/api/settings/webhooks/test` | Send a test to a saved destination. Requires `settings:write`. | `id` |
 | POST | `/api/settings/admin-password` | Change admin password | `currentPassword`, `newPassword` |
 | POST | `/api/settings/web-port` | Change web console port | `port` (number 1-65535) |

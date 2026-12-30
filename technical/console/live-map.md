@@ -86,25 +86,11 @@ three independent layers built by `liveMapSpice()`
 - *Flour Sand* (`value_remaining = 60000`, its one fixed tier) is always
   decode-only -- there is no historical pool for it on either map.
 
-`field_id` bit-packs `(x, y, z)` as three 21-bit two's-complement fields
-(`spiceFieldDecode.js`), verified against 350 ground-truth points at 84%
-exact. Every miss is a coordinate whose magnitude exceeds 1,048,575 (the
-21-bit signed limit) -- Deep Desert's real bounds reach roughly 1.27M, so
-the far edge of the map silently wraps and there is no way to detect a
-wrapped result from `field_id` alone. This is why the committed archive's
-ground-truth position always wins over the decode when both are available.
+The Console prefers a verified field position from the archive. Otherwise it decodes `field_id` into three signed 21-bit coordinates. Outer Deep Desert positions can wrap. The Console corrects a wrapped coordinate only if it lands on the 25-unit grid inside the map boundary. This also applies when reading learned positions, leaving the saved file intact. Hagga Basin uses the original coordinates.
 
-**Active Shipwrecks** shows orange LIVE icons for small crashed ships in the
-selected Hagga Basin sietch. Select an icon to see the sietch and world
-coordinates. Search for `shipwreck` to narrow the view. The layer starts on
-and follows your default layers and Auto-Refresh settings. Switch it off to
-stop checking for wrecks.
+**Active Shipwrecks** shows orange **LIVE** pins for crashed ships in the selected running Hagga Basin Sietch or Deep Desert partition. Each pin marks the wreck itself. A sandworm may remove it before the encounter ends. Select a pin for its coordinates.
 
-With Auto-Refresh on, the Console checks every 20 seconds while the map is
-visible. Only wrecks still present at an active encounter appear. A count of
-zero means the check completed and found none. The layer reports when the
-map is offline, the game build is unsupported or live positions are unavailable.
-An unavailable reading clears old pins and leaves the other layers working.
+**Auto-Refresh** checks every 20 seconds while the map is visible. Turn off the layer to stop checking. A zero count means a successful check found no wrecks. An unavailable reading clears stale pins and shows the reason.
 
 This layer reads encounter and wreck positions from the running map process
 using a read-only, build-specific check inside the map container. It currently
