@@ -50,7 +50,40 @@ Choose a strong passphrase and keep it somewhere separate from the archive. The 
 
 On a new host, the first-run wizard can install the required game files and restore a system backup before the Battlegroup is started. A restore previews its effects first, preserves the replaced local state in a safety copy, restores the database and configuration, starts the restored Battlegroup, and reloads the Console. A restore launched later from the Backups page instead leaves Dune services stopped for you to start from Server Control after reviewing the result.
 
+{% hint style="warning" %}
+The safety copy is not encrypted. It stays on the host under `runtime/backups/restore-<timestamp>/` and contains the replaced `.env` and every secret, including the previous Funcom token and Console credentials. The five newest copies are kept by default. Do not share or sync that folder, and delete copies you no longer need.
+{% endhint %}
+
 See [Database and System Backups](../technical/console/database-backups.md) for migration steps, identity choices, retention, security, and command-line equivalents.
+
+## Schedule System Backups
+
+The Console can create encrypted system backups on a timer. This is separate from the automatic database backups. It is off by default, and you need to sign in with the administrator password to save its passphrase.
+
+1. Open **Backups → System Backups** and find **Automatic System Backups**.
+2. Under **Saved Passphrase**, enter a passphrase twice and select **Save Passphrase**. It needs at least 12 characters and 5 different characters. Keep your own copy somewhere other than the server, because the Console cannot show it again.
+3. Set **First Backup Time**, which uses the server's local time, and **Repeat Every**, from 1 to 168 hours. The defaults are `04:30` and 24 hours.
+4. Set **Keep Newest** to the number of automatic archives to keep. The default is 7.
+5. Leave **Include Diagnostic Logs** off unless you need archived game and container logs. They can make backups much larger.
+6. Turn on the **Automatic System Backups** switch. If you change the settings later, select **Save Settings**.
+
+Check that **Current Status** is **Enabled**, **Timer** is **Active**, and **Next Run** shows the time you expect. After the first run, confirm that **Last Run** reports success.
+
+- **Retention:** each scheduled run removes automatic archives beyond the number you keep. It never removes manual or imported archives.
+- **Changing the passphrase:** older archives still need the passphrase they were created with, so keep the old one for as long as you keep those archives.
+- **After moving to a new host:** archives do not contain the saved passphrase. Save it again on the new host and turn the schedule back on.
+
+{% hint style="warning" %}
+Scheduled archives are stored on the same server, under `runtime/backups/system/`. Copy them to another machine regularly, or a failed drive can take the backups with it.
+{% endhint %}
+
+If a run fails, read **Last Message** first, then check the service log on the host:
+
+```bash
+journalctl -u dune-awakening-system-backup.service
+```
+
+See [Scheduled system backups](../technical/console/database-backups.md#scheduled-system-backups) for command-line setup and details about how each run works.
 
 ## Server Transfer Import
 

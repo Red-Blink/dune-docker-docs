@@ -40,7 +40,7 @@ denied to every key regardless of what its stored record says, which is what kee
 management a browser-session operation. `updates:*` and `addons:*` are write-denied rather than
 denied outright, so a key can poll for updates and list addons but never install either. See [console/api-keys.md](console/api-keys.md).
 
-Session tier and identity stay in the in-memory session store; they are not placed in the browser cookie. A Console process restart invalidates existing sessions, matching the previous session lifecycle and preventing stale role claims from surviving a restart.
+Session tier and identity are held in the server-side session store, not in the browser cookie. The store is persisted to `runtime/generated/sessions.json` with a MAC derived from the login password and session secret, so sessions survive a Console restart until they expire (12 hours after the last request). They are discarded if the password or secret changes, or if an entry fails verification.
 
 ## Policies
 

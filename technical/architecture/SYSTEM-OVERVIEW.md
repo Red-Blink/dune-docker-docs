@@ -1,6 +1,6 @@
 # System Architecture Overview
 
-**Status:** Current | **Last Updated:** October 2026
+**Status:** Current | **Last Updated:** December 2026
 
 This document is the whole-system engineering reference for
 `dune-awakening-selfhost-docker`. It exists because the repository's
@@ -26,21 +26,17 @@ when an exact count or implementation detail changes.
 The system is composed of five independently-deployed pieces, all coordinated
 by shell scripts under `runtime/scripts/`:
 
-```
-                    ┌─────────────────────────────┐
-                    │   Host (Linux, Docker)       │
-                    │                               │
-  operator ──SSH──► │  runtime/scripts/dune  (CLI) │
-                    │        │                      │
-                    │        ├─► docker-compose.yml           → orchestrator (SteamCMD)
-                    │        ├─► docker-compose.web.yml        → console API + web (Web UI)
-                    │        ├─► docker-compose.metrics.yml     → Prometheus/Grafana/etc (opt-in)
-                    │        ├─► docker-compose.public-probe*.yml → public-probe (opt-in)
-                    │        └─► raw `docker run` for: Postgres, RabbitMQ, TextRouter,
-                    │             BattlegroupDirector, the always-on world servers
-                    │             (Survival_1, Overmap), ServerGateway, and each
-                    │             dynamically-spawned map partition (Deep Desert, ...)
-                    └─────────────────────────────┘
+```mermaid
+flowchart LR
+    OP["Operator"] -->|SSH| CLI
+    subgraph HOST["Host (Linux, Docker)"]
+        CLI["runtime/scripts/dune (CLI)"]
+        CLI --> ORCH["docker-compose.yml<br/>orchestrator (SteamCMD)"]
+        CLI --> WEB["docker-compose.web.yml<br/>console API and web (Web UI)"]
+        CLI --> MET["docker-compose.metrics.yml<br/>Prometheus, Grafana, etc. (opt-in)"]
+        CLI --> PROBE["docker-compose.public-probe*.yml<br/>public-probe (opt-in)"]
+        CLI --> RUN["raw docker run<br/>Postgres, RabbitMQ, TextRouter,<br/>BattlegroupDirector, ServerGateway,<br/>always-on world servers (Survival_1, Overmap),<br/>and each dynamically spawned map partition"]
+    end
 ```
 
 The always-on core path uses Compose for the `orchestrator` and web console;
@@ -169,9 +165,10 @@ Authorization is a four-step pipeline invoked per request inside
 1. `auth.requireAuth()` — verifies an HMAC-signed opaque session cookie
    (`asc_session`, 12h sliding expiry, `HttpOnly; SameSite=Lax`); for any
    mutating request it also requires a matching `x-csrf-token` header.
-   Session state (identity, tier) lives only in an in-process `Map`, never
-   in the cookie itself — a Console process restart invalidates every
-   session by design.
+   Session state (identity, tier) lives in a server-side store, never in the
+   cookie itself. The store is persisted to `runtime/generated/sessions.json`
+   with a MAC derived from the login password and session secret, so sessions
+   survive a Console restart but not a password or secret change.
 2. `actionForRoute()` (`actions.js`) — maps the HTTP method + path to one
    IAM action string.
 3. `policy.evaluate()` (`policy.js`) — evaluates the session's tier

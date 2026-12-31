@@ -5,6 +5,7 @@ For public hosting, forward the game-facing ports to the server running Dune Doc
 | Port | Protocol | Purpose |
 |---|---|---|
 | `8088` | TCP | Web Console. Restrict this to trusted administrators. |
+| `8797` | TCP | Optional [HTTPS access for API tools](../how-to/encrypted-api-access.md). Off by default. |
 | `31982` | TCP | RabbitMQ game messaging endpoint. |
 | `31983` | TCP | RabbitMQ game HTTP endpoint. |
 | `7777–7840` | UDP | Default client traffic for the core maps, Sietches and dynamic maps. |

@@ -1,6 +1,6 @@
 # Change Gameplay Settings
 
-Use **Maps → Interactive Modifiers → Custom Settings** for the official supported gameplay controls. Choose **Global** when you want the value to apply across the Battlegroup, then search for the setting or choose its category.
+Use **Maps → Modifiers → Interactive Modifiers → Gameplay Modifiers** for the official supported gameplay controls. Choose **Global** when you want the value to apply across the Battlegroup, then search for the setting or choose its category.
 
 Change the value, save, and follow the restart prompt. Confirm the task completed before testing in game. Some legacy controls require an exported client configuration as well; read the setting's help text rather than assuming every setting is server-only.
 

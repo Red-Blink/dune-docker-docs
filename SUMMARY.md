@@ -16,6 +16,8 @@
 * [Enable and Spawn Regis Tanks](how-to/regis-tanks.md)
 * [Hide Inactive Players](how-to/inactive-players.md)
 * [Install a Blueprint](how-to/install-a-blueprint.md)
+* [Connect Tools over HTTPS](how-to/encrypted-api-access.md)
+* [Share Live Positions with External Tools](how-to/realtime-data.md)
 * [Update the Console or the Game](how-to/updates.md)
 * [Back Up Before Making Changes](how-to/backups.md)
 * [Install on Another Drive](how-to/install-on-another-drive.md)

@@ -26,6 +26,8 @@ When Player Portal is disabled, character membership and levels are not read or 
 - Give integrations scoped API keys rather than sharing the administrator password.
 - Create named, revocable API keys with only the Read or Read + Write namespaces an external tool needs. Keys cannot reach setup, Console settings, or raw database operations.
 - **Settings → API Keys** shows a key's latest access refusal. Review the requested action before changing the key's permissions.
+- For tools that connect over the internet, turn on [Encrypted API Access](../how-to/encrypted-api-access.md).
+- To give a tool live sandworm, NPC, vehicle and storm positions, follow [Share Live Positions with External Tools](../how-to/realtime-data.md).
 - Keep port `8088` private to trusted administrators or protect it through a secure private network/reverse proxy.
 - Never paste tokens into chat, issue reports, screenshots, or public logs.
 
@@ -48,7 +50,7 @@ The current dedicated server stores its official difficulty controls in each map
 Saved/Config/LinuxServer/ServerCustomSettings.ini
 ```
 
-Use **Maps → Interactive Modifiers → Custom Settings** for the supported controls. The Console supplies dropdowns and validates numeric values. Some documented maxima are recommendations rather than hard limits; supported overrides can exceed them. The managed source is `runtime/generated/gameplay-profile.ini`, applied to map configuration on startup. Do not change a managed setting by editing only a map's generated file.
+Use **Maps → Modifiers → Interactive Modifiers → Gameplay Modifiers** for the supported controls. The Console supplies dropdowns and validates numeric values. Some documented maxima are recommendations rather than hard limits; supported overrides can exceed them. The managed source is `runtime/generated/gameplay-profile.ini`, applied to map configuration on startup. Do not change a managed setting by editing only a map's generated file.
 
 Retail client overrides now use `Saved/Config/Windows/Game.ini` and `Saved/Config/Windows/Engine.ini`. Do not install them under `WindowsClient`.
 

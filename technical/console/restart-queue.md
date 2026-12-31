@@ -1,6 +1,6 @@
 # Restart Queue
 
-**Status:** Current | **Last Updated:** August 2026
+**Status:** Current | **Last Updated:** December 2026
 
 The Restart Queue turns any console-triggered restart into a warned, player-aware
 operation. When it is enabled and real players are online, a restart does not run
@@ -8,7 +8,7 @@ immediately — it starts a countdown and sends in-game **Server Broadcast**
 warnings before the server goes down. When nobody is online, the restart runs at
 once with no countdown.
 
-The toggle lives in **Admin Tools → Schedule Server Restart**, between
+The toggle lives in **Admin Tools → Restart Schedule**, between
 **Daily Restart** and **Restart On Public IP Change**.
 
 ## What it gates
@@ -41,8 +41,8 @@ dialog also shows the battlegroup-wide count for context when it differs from th
 
 ## Restart later (deferred settings saves)
 
-The settings-save confirm in **Maps → Interactive Modifiers** and
-**Maps → Advanced** offers a 4th choice alongside Cancel / Restart Immediately
+The settings-save confirm in **Maps → Modifiers** (Interactive Modifiers and
+Advanced) offers a 4th choice alongside Cancel / Restart Immediately
 / Queue Restart: **Restart later**. It's offered regardless of whether the
 queue above is enabled. Choosing it saves the change (`.ini` files are fully
 written to disk immediately, same as any other save) but skips the restart
@@ -70,7 +70,7 @@ like any other deferred save.
 
 ## Enabling and configuring
 
-Open **Admin Tools → Schedule Server Restart** and turn on **Restart Queue**.
+Open **Admin Tools → Restart Schedule** and turn on **Restart Queue**.
 Settings persist to `runtime/generated/restart-queue.json`:
 
 | Field | Default | Meaning |

@@ -4,7 +4,7 @@ Daily restarts and game updates are separate schedules. Enabling one does not en
 
 ## Daily Restart
 
-Open **Admin Tools → Schedule Server Restart → Daily Restart**. Enable the service, choose **Daily Restart Time**, set **In-Game Notice Before (Min)**, and save.
+Open **Admin Tools → Restart Schedule → Daily Restart**. Enable the service, choose **Daily Restart Time**, set **In-Game Notice Before (Min)**, and save.
 
 The displayed schedule uses **local server time**, not necessarily your browser's timezone. Check the status and time shown after saving. Use the Restart Queue for supported changes you want to collect for a later restart rather than applying each immediately.
 
@@ -31,6 +31,10 @@ During the automatic update countdown, the updater waits up to 30 seconds betwee
 If a count check fails, the player count is unknown. The countdown keeps its original deadline. If you configured the updater to wait for an empty server, an unknown count delays the start until a check confirms zero players or the maximum wait expires.
 
 Automatic Console updating is optional; checking for game updates does not by itself enable it.
+
+## Automatic System Backups
+
+Encrypted system backups have their own schedule under **Backups → System Backups → Automatic System Backups**. Save a passphrase before turning it on. Follow [Schedule System Backups](../console/backups-and-restore.md#schedule-system-backups).
 
 ## If a Schedule Does Not Run
 

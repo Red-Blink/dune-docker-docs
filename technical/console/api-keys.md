@@ -1,6 +1,6 @@
 # API Keys
 
-**Status:** Current | **Last Updated:** October 2026
+**Status:** Current | **Last Updated:** December 2026
 
 Named, revocable credentials for calling the Console HTTP API from outside the browser — a
 Grafana panel, a Discord bot, a community stats site, a monitoring script. Managed from the
@@ -266,6 +266,7 @@ network path as part of its security**.
 The console binds plain HTTP. If it is reachable beyond localhost, put it behind something
 that encrypts:
 
+- [Encrypted API Access](../../how-to/encrypted-api-access.md), the built-in read-only HTTPS address for tools,
 - A reverse proxy terminating TLS (Caddy's automatic HTTPS is the least work), or
 - A private network — WireGuard or Tailscale — which encrypts at the network layer with no
   certificates to manage.
@@ -284,9 +285,9 @@ high-entropy bearer token.
 **The full key is displayed exactly once, at creation.** It cannot be recovered afterwards. A
 lost key must be revoked and replaced.
 
-Unlike browser sessions, which are held in memory and cleared by a console restart, keys are
-persisted and survive restarts — that is the point of them. Revocation therefore deletes from
-the file, not just from memory.
+Browser sessions are also persisted, but they end after 12 hours without a request and are tied
+to the login password. Keys have no such coupling and survive restarts until they expire or are
+revoked. Revocation therefore deletes from the file, not just from memory.
 
 ## Lifecycle
 

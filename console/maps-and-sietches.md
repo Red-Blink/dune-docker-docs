@@ -63,7 +63,7 @@ Select **Polar Cap Trade Post** to install the terminal in selected active Polar
 
 ## Instanced Map Return Grace Period
 
-On Funcom 1.6.0.1 and later, **Maps → Modifiers → Custom Settings** exposes **Instanced Map Return Grace Period (Seconds)**. It controls how long a player's slot is held after they leave an instanced world through supported travel. The stock value is 30 minutes. The Facility has a separate grace period. Apply this setting globally and restart the Battlegroup to load it.
+On Funcom 1.6.0.1 and later, **Maps → Modifiers → Interactive Modifiers → Gameplay Modifiers** exposes **Instanced Map Return Grace Period (Seconds)**. It controls how long a player's slot is held after they leave an instanced world through supported travel. The stock value is 30 minutes. The Facility has a separate grace period. Apply this setting globally and restart the Battlegroup to load it.
 
 ## Current Story Maps
 

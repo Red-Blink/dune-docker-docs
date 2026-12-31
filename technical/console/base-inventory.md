@@ -400,7 +400,7 @@ Turning the toggle **on** requires acknowledging an explicit confirm dialog firs
 reveal anything. The dialog restates the restart-visibility fact the in-panel warning banner already
 states (see "Why Give/Fill do not require a stopped map" below and `INC-2026-07-31-001`), adds an
 explicit, actionable recommendation to configure an automated **Daily Restart** from **Admin Tools →
-Schedule Server Restart → Daily Restart** so given/filled items do not sit invisible in-game indefinitely,
+Restart Schedule → Daily Restart** so given/filled items do not sit invisible in-game indefinitely,
 and — since widening the toggle to also cover bulk delete — states plainly that Delete Selected and Delete
 All are also revealed by this same toggle and are irreversible. The dialog's own `warning` field
 additionally restates Fill's documented position_index collision risk (see "Give fills from the high

@@ -60,6 +60,8 @@ dune self-update install [latest|<tag>]
 dune restart-schedule enable <HH:MM> [notify-minutes]
 dune restart-schedule disable | status
 dune ip-change-restart [enable|disable|status|check-now]
+dune encrypted-api [enable|disable|status|fingerprint]
+dune realtime-agent [enable|disable|status]
 ```
 
 `dune update` updates Funcom game content. `dune self-update` updates Dune Docker Console itself.
@@ -80,6 +82,9 @@ dune db delete <backup-file> | --all
 dune db auto enable <HH:MM> [retention-days]
 dune db auto disable | status
 dune db auto retention <days|off>
+dune db auto-system passphrase set|remove
+dune db auto-system enable <HH:MM> [interval-hours] [keep] [include-diagnostic-logs: 0|1]
+dune db auto-system disable | status
 dune db transfer [options] <old-fls-id> <new-fls-id>
 dune database [status|schemas|tables|counts|columns|preview|sql|export]
 dune console reload

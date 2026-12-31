@@ -2,7 +2,7 @@
 
 Reviewed against Console v1.4.59 behavior, November 2026.
 
-Use **Maps → Interactive Modifiers → Custom Settings**. Select the intended target, edit the supported controls, save, and follow the restart prompt. Use **Global** for Battlegroup-wide settings.
+Use **Maps → Modifiers → Interactive Modifiers → Gameplay Modifiers**. Select the intended target, edit the supported controls, save, and follow the restart prompt. Use **Global** for Battlegroup-wide settings.
 
 ## Managed Source and Native Files
 

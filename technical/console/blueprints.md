@@ -14,41 +14,13 @@ player building blueprints through the admin console. Blueprints are stored as
 
 ## Architecture
 
-```
-┌──────────────────────────────────────────────────────────┐
-│ Admin Console (React SPA)                                │
-│ ┌──────────────────────────────────────────────────────┐ │
-│ │ BlueprintsPanel.tsx                                   │ │
-│ │ - File upload with multi-select                       │ │
-│ │ - Progress bar during import                          │ │
-│ │ - DataTable with checkbox selection                   │ │
-│ │ - Export Single / Selected / All                      │ │
-│ │ - Delete Single / Selected                            │ │
-│ │ - Inventory capacity check (all-or-nothing)           │ │
-│ └────────────────┬─────────────────────────────────────┘ │
-└──────────────────┼──────────────────────────────────────┘
-                   │ fetch() + FormData / JSON
-┌──────────────────▼──────────────────────────────────────┐
-│ Express API Server (server.js)                           │
-│ ┌──────────────────────────────────────────────────────┐ │
-│ │ GET  /api/blueprints              → listBlueprints()  │ │
-│ │ GET  /api/blueprints/:id/export   → exportBlueprint() │ │
-│ │ POST /api/blueprints/import       → importBlueprint() │ │
-│ │ DEL  /api/blueprints/:id          → deleteBlueprint() │ │
-│ └──────────────────┬───────────────────────────────────┘ │
-└────────────────────┼────────────────────────────────────┘
-                     │ pg (parameterized)
-┌────────────────────▼────────────────────────────────────┐
-│ PostgreSQL — dune schema                                 │
-│ ┌──────────────────────────────────────────────────────┐ │
-│ │ building_blueprints         (id, item_id, player_id)  │ │
-│ │ building_blueprint_instances (piece data)             │ │
-│ │ building_blueprint_placeables (decor data)             │ │
-│ │ building_blueprint_pentashields (shield data)          │ │
-│ │ items                       (inventory items)         │ │
-│ │ inventories                 (slot/volume limits)       │ │
-│ └──────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    UI["<b>Admin Console</b><br/>React SPA<br/>BlueprintsPanel.tsx"]
+    API["<b>Console API (server.js)</b><br/>listBlueprints()<br/>exportBlueprint()<br/>importBlueprint()<br/>deleteBlueprint()"]
+    DB["<b>PostgreSQL (dune)</b><br/>building_blueprints<br/>building_blueprint_instances<br/>building_blueprint_placeables<br/>building_blueprint_pentashields<br/>items<br/>inventories"]
+    UI -->|"FormData or JSON"| API
+    API -->|"parameterized SQL"| DB
 ```
 
 ## Database Schema
@@ -290,12 +262,12 @@ React component integrated into `CharacterAdminUI` as a sub-tab between Journey 
 
 During import, a full-width panel appears above the action buttons:
 
-```
-┌──────────────────────────────────────────────┐
-│ Importing 3 of 5                              │
-│ Hawks_Base.json                               │
-│ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░ (accent gradient)    │
-└──────────────────────────────────────────────┘
+```text
++-----------------------------------------------+
+| Importing 3 of 5                              |
+| Hawks_Base.json                               |
+| [##############..........] (accent gradient)  |
++-----------------------------------------------+
 ```
 
 ## Batch Processing
